@@ -8,22 +8,23 @@ format:
     embed-resources: true
   pdf:
     toc: true
-editor: visual
 ---
 
 ## Visualisation in R
 
-### Overview 
+### Overview
 
-Today you will be learning how to create visualisations in R. This will involve adding layers to a plot using the grammar of graphics. 
+Today you will be learning how to create visualisations in R. This will involve adding layers to a plot using the grammar of graphics.
 
 ### Learning Objectives
 
--  Develop the skills to create plots in R
+- Develop the skills to create plots in R
 
--  Develop your understanding of the grammar of graphics 
+- Learn how to create plots in R using AI
 
-- Learn about different plot geometries 
+- Develop your understanding of the grammar of graphics
+
+- Learn about different plot geometries
 
 - Learn about different ways to encode colour
 
@@ -31,89 +32,138 @@ Today you will be learning how to create visualisations in R. This will involve 
 
 ### Preparation
 
--   Ensure you installed R and RStudio 
+- Ensure you installed R and RStudio
 
--   Ensure you have installed the `ggplot2` package. You can install this package directly, but this package is also part of the `tidyverse` package.
+- Ensure you have installed the `ggplot2` package. You can install this package directly, but this package is also part of the `tidyverse` package.
 
--   Set yourself an R project for this tutorial.
+- You will also use the `hoopR` package to get NBA data. The code in Exercise 1 will install it if you don't have it.
 
-**If you are confused about any of the above, let us know! It's important you don't get left behind here and we want to help you.** You may also like to refer back to the Lecture 1 and Tutorial 1 material. 
+- Download the Quarto template for this tutorial from Moodle and save it somewhere sensible.
+
+**If you are confused about any of the above, let us know! It's important you don't get left behind here and we want to help you.** You may also like to refer back to the Lecture 1 and Tutorial 1 material.
+
+```{r}
+#| echo: false
+show_solutions <- FALSE
+```
 
 ## Tasks
 
-### Exercise 1 
+### Exercise 1: Human powered
 
 Today you will be creating visualisations in `ggplot2` to analyse sporting statistics from the Boston Celtics NBA basketball team.
 
-```{r echo = FALSE}
-show_solutions = FALSE
-```
+1.  Get the data. We will use the `hoopR` package to download NBA team statistics, filter to the Boston Celtics and save the result in a folder called `data`.
 
-1.  Download the dataset from Moodle, `boston_celtics.csv,` and place it in a folder called `data` within the R Project you set up. Then read your data set into R.
-  
-We recommend installing the package `here` to help keep things organised when referencing files.
+First, install (if needed) and load the packages. We use the package `here` to help keep things organised when referencing files.
 
-```{r echo = TRUE, warning = FALSE, message = FALSE}
-if(!require(here)){
-  install.packages("here")
-}
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+if(!require(here)){ install.packages("here") }
 library(here)
+
+if(!require(hoopR)){ install.packages("hoopR") }
+library(hoopR)
+
+library(tidyverse)
 ```
 
-```{r echo = TRUE, warning = FALSE, message = FALSE}
-library(tidyverse)
-boston_celtics <- read_csv(here("data", "boston_celtics.csv"))
+Then read in your data. The data is only downloaded if you don't already have the file saved.
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+data_file <- here("data", "boston_celtics.csv")
+
+if (!file.exists(data_file)) {
+  
+  # Get the NBA team data
+  progressr::with_progress({
+    nba_team_box <- hoopR::load_nba_team_box(2021:hoopR::most_recent_nba_season())
+  })
+  
+  # Filter to the Boston Celtics
+  boston_celtics <- nba_team_box |> 
+    filter(team_abbreviation == "BOS")
+  
+  # Save the data out
+  dir.create(here("data"), showWarnings = FALSE)
+  write_csv(boston_celtics, file = data_file)
+}
+
+# Read in your data
+boston_celtics <- read_csv(data_file)
 ```
 
-We also recommend following the Reading Data Checklist if you have any problems (see lecture).
+*To download the latest games, delete `data/boston_celtics.csv` and run the code again.*
 
-```{r echo = TRUE, eval = FALSE, warning = FALSE, message = FALSE}
+Take a look at your data.
 
-# Check your working directory
-getwd()  
-
-# Check your data file is where you think it is
-file.exists(here("data","boston_celtics.csv"))
-
-# Read in your data 
-library(tidyverse)
-boston_celtics <- read_csv(here("data", "boston_celtics.csv"))
-
-# Look at your data 
+```{r}
+#| echo: true
+#| eval: false
 View(boston_celtics)
-
-# Look at a summary
 summary(boston_celtics)
 ```
 
-2.  Create a scatter plot that shows the `game_date` and `team_scores`. Make the colour of the points `forestgreen`. Focus on the geometry and aesthetic layer for now.
+2.  Create a scatter plot that shows the `game_date` and `team_score`. Make the colour of the points `forestgreen`. Focus on the geometry and aesthetic layer for now.
 
-```{r eval = FALSE, echo = TRUE}
+```{r}
+#| eval: false
+#| echo: true
     ggplot(data = ???) + 
       geom_???(aes(x = ???, y = ???), col = ???)
 ```
 
-```{r echo = show_solutions, eval = show_solutions}
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
 ggplot(data = boston_celtics) + 
   geom_point(aes(x = game_date, y = team_score), col = "forestgreen")
 ```
 
-3.  Colour the points according to if the team won or lost. Use the hex colour codes from the [Boston Celtics team](%22https://teamcolorcodes.com/boston-celtics-color-codes/%22) to set the colour scheme. *Notice that the colour command now moves inside the bracket specify aesthetic mappings - Make sure you understand why this is.*
+3.  Colour the points according to if the team won or lost. *Notice that the colour command now moves inside the bracket specify aesthetic mappings - Make sure you understand why this is.*
 
-```{r eval = FALSE, echo = TRUE}
+```{r}
+#| eval: false
+#| echo: true
     ggplot(data = ???) + 
       geom_???(aes(x = ???, y = ???, col = ???))
 ```
 
-```{r echo = show_solutions, eval = show_solutions}
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
 ggplot(data = boston_celtics) + 
-  geom_point(aes(x = game_date, y = team_score, col = team_winner)) + 
-  scale_colour_manual(label = c("Loss", "Win"), values = c("TRUE" = "#007A33", "FALSE" = "#BA9653"))
+  geom_point(aes(x = game_date, y = team_score, col = team_winner))
 ```
 
-4.  As there are a lot of points, try changing the size and the transparency to see if that improves the plot.
+4.  Use the hex colour codes from the [Boston Celtics team](https://teamcolorcodes.com/boston-celtics-color-codes/) to set the colour scheme.
 
-```{r eval = FALSE, echo = TRUE}
+```{r}
+#| eval: false
+#| echo: true
+    ggplot(data = ???) + 
+      geom_???(aes(x = ???, y = ???, col = ???)) + 
+      scale_colour_manual(values = c(???))
+```
+
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
+ggplot(data = boston_celtics) + 
+  geom_point(aes(x = game_date, y = team_score, col = team_winner)) + 
+  scale_colour_manual(labels = c("Loss", "Win"), values = c("TRUE" = "#007A33", "FALSE" = "#BA9653"))
+```
+
+5.  As there are a lot of points, try changing the size and the transparency to see if that improves the plot.
+
+```{r}
+#| eval: false
+#| echo: true
 ggplot(data = ???) + 
   geom_???(
     aes(x = ???, y = ???, col = ???), 
@@ -121,15 +171,19 @@ ggplot(data = ???) +
     )
 ```
 
-```{r echo = show_solutions, eval = show_solutions}
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
 ggplot(data = boston_celtics) + 
   geom_point(aes(x = game_date, y = team_score, col = team_winner), size = 0.8, alpha = 0.6) + 
-  scale_colour_manual(label = c("Loss", "Win"), values = c("TRUE" = "#007A33", "FALSE" = "#BA9653"))
+  scale_colour_manual(labels = c("Loss", "Win"), values = c("TRUE" = "#007A33", "FALSE" = "#BA9653"))
 ```
 
-5.    Look at the [theme options](%22https://ggplot2.tidyverse.org/reference/ggtheme.html%22) and try using a few different ones, before deciding on the theme for your plot.
+6.  Look at the [theme options](https://ggplot2.tidyverse.org/reference/ggtheme.html) and try using a few different ones, before deciding on the theme for your plot.
 
-```{r eval = FALSE, echo = TRUE}
+```{r}
+#| eval: false
+#| echo: true
 ggplot(data = ???) + 
   geom_???(
     aes(x = ???, y = ???, col = ???), 
@@ -138,16 +192,20 @@ ggplot(data = ???) +
   theme_???()
 ```
 
-```{r echo = show_solutions, eval = show_solutions}
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
 ggplot(data = boston_celtics) + 
   geom_point(aes(x = game_date, y = team_score, col = team_winner), size = 0.8, alpha = 0.6) + 
-  scale_colour_manual(label = c("Loss", "Win"), values = c("TRUE" = "#007A33", "FALSE" = "#BA9653")) + 
+  scale_colour_manual(labels = c("Loss", "Win"), values = c("TRUE" = "#007A33", "FALSE" = "#BA9653")) + 
   theme_bw()
 ```
 
-5.  Add appropriate labels to your plot.
+7.  Add appropriate labels to your plot.
 
-```{r eval = FALSE, echo = TRUE}
+```{r}
+#| eval: false
+#| echo: true
 ggplot(data = ???) + 
   geom_???(
     aes(x = ???, y = ???, col = ???), 
@@ -157,10 +215,12 @@ ggplot(data = ???) +
   labs(title = ???, subtitle = ???, x = ???, y = ???)
 ```
 
-```{r echo = show_solutions, eval = show_solutions}
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
 ggplot(data = boston_celtics) + 
   geom_point(aes(x = game_date, y = team_score, col = team_winner), size = 0.8, alpha = 0.6) + 
-  scale_colour_manual(label = c("Loss", "Win"), values = c("TRUE" = "#007A33", "FALSE" = "#BA9653")) + 
+  scale_colour_manual(labels = c("Loss", "Win"), values = c("TRUE" = "#007A33", "FALSE" = "#BA9653")) + 
   theme_bw() + 
   labs(title = "Boston Celtics Team Score", 
        subtitle = "2021 - Current Season", 
@@ -168,86 +228,157 @@ ggplot(data = boston_celtics) +
        y = "Points")
 ```
 
-6.  Move the legend on the plot to increase the data-density. *(Note the solutions show a more advanced way to move the legend than the lecture notes.)*
+8.  Move the legend on the plot to increase the data-density. *(Note the solutions show a more advanced way to move the legend than the lecture notes.)*
 
-```{r eval = FALSE, echo = TRUE}
+```{r}
+#| eval: false
+#| echo: true
 ggplot(data = ???) + 
   geom_???(
     aes(x = ???, y = ???, col = ???), 
     size = ???, alpha = ???
     ) + 
   theme_???() + 
-  labs(title = ???, subtitle = ???, x = ???, y = ???)
+  labs(title = ???, subtitle = ???, x = ???, y = ???) + 
   theme(legend.position = ???)
 ```
 
-```{r echo = show_solutions, eval = show_solutions}
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
 ggplot(data = boston_celtics) + 
   geom_point(aes(x = game_date, y = team_score, col = team_winner), size = 0.8, alpha = 0.6) + 
-  scale_colour_manual(label = c("Loss", "Win"), values = c("TRUE" = "#007A33", "FALSE" = "#BA9653")) + 
+  scale_colour_manual(labels = c("Loss", "Win"), values = c("TRUE" = "#007A33", "FALSE" = "#BA9653")) + 
   theme_bw() + 
   labs(title = "Boston Celtics Team Score", 
        subtitle = "2021 - Current Season", 
        x = "Date", 
        y = "Points") + 
-  theme(legend.position = c(0.8, 1.1), legend.title = element_blank(), legend.direction = "horizontal")
+  theme(legend.position = "inside", legend.position.inside = c(0.8, 1.1), legend.title = element_blank(), legend.direction = "horizontal")
 ```
 
-### Exercise 2
+### Exercise 2: AI powered
 
-Now we've mastered the basic layers, take some time to creating some other visualisations that are interesting to you!
+Now we've mastered the basic layers, experiment with using AI to create some other visualisations!
 
--   You may like to produce plots looking at the distribution of some of the key variables. For example, `assists`, `rebounds`, `steals` etc.
+Here are some example prompts for you to try.
 
-```{r echo = show_solutions, eval = show_solutions}
-boston_celtics |>
-  ggplot(aes(x = assists)) + 
-  geom_histogram(aes(y = ..density..)) + 
-  geom_density()
+#### Distributions
 
-boston_celtics |>
-  ggplot(aes(x = steals)) + 
-  geom_histogram(aes(y = ..density..)) + 
-  geom_density()
-
-boston_celtics |>
-  ggplot() + 
-  geom_histogram(aes(x = total_rebounds), fill = "blue", alpha = 0.3) +
-  geom_histogram(aes(x = offensive_rebounds), fill = "green", alpha = 0.3) + 
-  geom_histogram(aes(x = defensive_rebounds), fill = "orange", alpha = 0.3)
+```text
+I am a beginner learning how to create distribution plots in R using ggplot2.
+I have a data frame in R called boston_celtics, with one row for each game played by the Boston Celtics.
+The column assists is numeric and team_winner is TRUE or FALSE.
+Please show me examples of a histogram, a density plot and a boxplot.
+Explain each line of code and when I would use each plot.
 ```
 
--   Maybe you are interested in how the shot percentage varies between `field_goal_pct` (2 pts) and `three_point_field_goal_pct` (3 pts).
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
+# Histogram: counts the games in each bin. Try changing the binwidth.
+ggplot(data = boston_celtics) + 
+  geom_histogram(aes(x = assists), binwidth = 2, colour = "white")
 
-```{r echo = show_solutions, eval = show_solutions}
-boston_celtics |>
-  # filter(season == 2025) |> 
-  ggplot() + 
-  geom_point(aes(x = field_goal_pct, y = three_point_field_goal_pct)) +
+# Density plot: a smoothed view of the shape of the distribution.
+# Mapping fill to team_winner compares wins and losses.
+ggplot(data = boston_celtics) + 
+  geom_density(aes(x = assists, fill = team_winner), alpha = 0.3)
+
+# Boxplot: shows the median, middle 50% and potential outliers.
+# Useful for comparing groups side by side.
+ggplot(data = boston_celtics) + 
+  geom_boxplot(aes(x = team_winner, y = assists))
+```
+
+#### Relationships
+
+```text
+I am looking at different ways to plot the relationship between two numeric variables in R using ggplot2.
+I have a data frame in R called boston_celtics, with one row for each game played by the Boston Celtics.
+The columns assists, team_score, field_goal_pct and three_point_field_goal_pct are numeric, and team_winner is TRUE or FALSE.
+Please show me a few different plot options, including one that maps a third variable to colour.
+Explain the strengths and weaknesses of each.
+```
+
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
+#| message: false
+# Scatter plot: shows every game. 
+# Colour adds a third variable, and the dotted line shows where x and y are equal.
+ggplot(data = boston_celtics) + 
+  geom_point(aes(x = field_goal_pct, y = three_point_field_goal_pct, colour = team_winner)) +
   geom_abline(slope = 1, linetype = "dotted") + 
   coord_fixed()
+
+# Count plot: bigger points mean more games share the same values.
+# Helps with overlapping points, but size is harder to compare than position.
+ggplot(data = boston_celtics) + 
+  geom_count(aes(x = assists, y = team_score))
+
+# Trend line: summarises the overall pattern. 
+# A straight line can hide a curved relationship, so keep the points.
+ggplot(data = boston_celtics, aes(x = assists, y = team_score)) + 
+  geom_point(alpha = 0.4) + 
+  geom_smooth(method = "lm", se = FALSE)
+
+# 2D bins: shows where games are concentrated.
+# Good for lots of data, but individual games are hidden.
+ggplot(data = boston_celtics) + 
+  geom_bin2d(aes(x = assists, y = team_score), bins = 20)
 ```
 
--   Perhaps you want to create a bar chart (`geom_bar`) to see how many times they've played opposing teams this season.
+#### Beeswarm plots
 
-```{r echo = show_solutions, eval = show_solutions}
-boston_celtics |>
-  filter(season == 2025) |>
-  ggplot() + 
-  geom_bar(aes(y = opponent_team_name))
+```text
+I am a beginner and have not used the ggbeeswarm package in R before.
+I have a data frame in R called boston_celtics, with one row for each game played by the Boston Celtics.
+The column assists is numeric and team_winner is TRUE or FALSE.
+Please explain what a beeswarm plot is, how it differs from a boxplot, and show me an example comparing assists in wins and losses.
+```
+
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
+#| message: false
+# A beeswarm plot shows every observation, spreading points sideways so they
+# don't overlap. A boxplot summarises the data, so it can hide gaps or clusters.
+if(!require(ggbeeswarm)){ install.packages("ggbeeswarm") }
+library(ggbeeswarm)
+
+ggplot(data = boston_celtics) + 
+  geom_beeswarm(aes(x = team_winner, y = assists), size = 0.8)
 ```
 
 ## Wrap Up
 
-By the end of this tutorial you should feel comfortable reading in a data set into R and creating a visualisation by adding layers in `ggplot2`. 
+By the end of this tutorial you should feel comfortable reading a data set into R and creating a visualisation by adding layers in `ggplot2`.
+
+We expect you to understand the fundamentals, so that you can work with AI-generated output, edit it and explain it.
 
 **Important:** We will continue to build on this knowledge in coming weeks, so if you had any difficulties come along to consult to get some 1-on-1 help. We can slowly walk you through any parts you are struggling with so it makes sense.
 
-## In Your Own Time 
+## In Your Own Time
 
-Go through the code in exercise 2 line by line to check you understanding. 
-You may like to also add labels and themes to these plots. Have a think about what else you might do to improve them. 
+Keep experimenting by writing your own prompts to create new plots. Try different variables, geometries and ways of using colour, and change how much you tell the AI about yourself and your data.
+
+- Decide what question you want the plot to answer, then describe the data, variables and plot type in your prompt.
+
+- Run the code and check it does what you asked.
+
+- Review the code line by line and aim to understand the idea of what it does, particularly how it uses the grammar of graphics: the data, aesthetic mappings, geometries and other layers.
+
+- Ask the AI about anything you don't understand, and check its answer against the `ggplot2` documentation or lecture notes.
+
+## AI Use Statement
+
+This tutorial was updated with help from Claude (Anthropic).
+
+- **My work:** the ideas and learning scaffolding, including the original tutorial (structure, learning objectives, plotting exercises and solutions), the starting code for downloading the data, and the direction for all major changes. This includes the design of the new AI exercise, where students try example prompts, write their own, and review and explain the output.
+
+- **AI work:** drafting the requested changes, including revised data code and wording, the student template, and the Exercise 2 example answers and code. The AI wrote the Exercise 2 prompts based on my instructions about what to put in them. The AI also fixed errors and typos and updated outdated syntax.
 
 <!-- ##### Material developed by Dr. Kate Saunders. -->
 
-##### © Copyright 2025 Monash University
+##### © Copyright 2026 Monash University
