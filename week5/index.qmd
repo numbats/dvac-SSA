@@ -912,14 +912,17 @@ energy_weather_inner <- inner_join(energy, weather, by = c('Date', 'State'))
 energy_weather_inner
 ```
 
-# Summary {background-color="#006DAE"}
+# Wrap Up{background-color="#006DAE"}
 
 ## Summary
 
-:::: callout-note
+::: callout-note
 ## Summary
 
-::: incremental
+* Today was all about the basics of reshaping data. 
+
+* We now have the skills to format data so its ready for plotting! 
+
 <!-- -   Learnt about common types in R for data -->
 
 <!--     -   `data.frame` and `tibble` -->
@@ -928,9 +931,18 @@ energy_weather_inner
 
 <!--     -   `read_csv()` (comma-separated, tab-separated and urls) -->
 
--   Covered changing data types in R when reading data
+Also covered: 
 
--   Reviewed good data practices: 1NF and tidy data
+-   Reading in data in R 
+-   Basic data types in R 
+-   Good practices for data organisation: 1NF and tidy data
+
+:::
+
+## Quick overview 
+
+::: callout-note 
+## Quick overview 
 
 -   Learnt the basics of transforming data
 
@@ -948,8 +960,11 @@ energy_weather_inner
 -   Learnt how to joining data sets
 
     -   `inner_join()`, `left_join()`, `right_join()` , `full_join()`
+
 :::
-::::
+
+# Questions {background-color="#006DAE"}
+
 
 # Reading data from the web {background-color="#006DAE"}
 
