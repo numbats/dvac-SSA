@@ -596,7 +596,7 @@ Start with `mpg` and practice using the `|>` operator:
 
 -   Add another new variable called `inefficient` - cars are inefficient if the `hwy_metric < 6`
 
--   Then create a data set of `manufacturer` and `model` that contains only the `efficient` cars
+-   Then create a data set of `manufacturer` and `model` that contains only the `inefficient` cars
 
 -   How many `inefficient` cars are there? (Hint: look up `?distinct()` and `?nrow()`)
 :::

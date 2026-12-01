@@ -188,11 +188,11 @@ eg
 ```
 
 ::: {.callout-note collapse="true" title="Solutions" icon="false"}
--   Database A has the same issue as seen in lectures. Kamal Usman has two social media accounts so the entry is not atomic.
+- Database A has the same issue as seen in lectures. Kamal Usman has two social media accounts so the entry is not atomic.
 
--   Database B resolves this issue. However `Social Media Username` is still not atomic. There are two separate pieces of information, the social media platform and the username. A better database would store these as two separate variables.
+- Database B resolves this issue. However `Social Media Username` is still not atomic. There are two separate pieces of information, the social media platform and the username. A better database would store these as two separate variables.
 
--   Another point worth mentioning is that the variable `Name` might not be considered to be atomic. It may be better to separate family name from given name
+- Another point worth mentioning is that the variable `Name` might not be considered to be atomic. It may be better to separate family name from given name
 :::
 
 ## Extra: Clean variable names in options data
