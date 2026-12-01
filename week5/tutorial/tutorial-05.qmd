@@ -1,123 +1,542 @@
 ---
 title: "Tutorial-05"
-author: Kate Saunders
+# author: Kate Saunders
 format: 
   html:
     toc: true
-    css: tutorial.css
+    css: ../../assets/tutorial.css
     embed-resources: true
   pdf:
     toc: true
-editor: visual
+execute:
+  echo: true
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+## Data Wrangling for Visualisation in R
+
+### Overview
+
+A plot needs data in the right shape. Today you will practise wrangling data with `dplyr` and `tidyr`, first by writing the code yourself and then by working with AI.
+
+### Learning Objectives
+
+- Practise reading in data and checking data types
+
+- Practise wrangling data using `dplyr` and `tidyr`
+
+- Understand how the plot you want determines the shape of the data you need
+
+- Use AI to wrangle data, and check that the result is correct
+
+- Describe a plot using the grammar of graphics
+
+- Choose colour blind friendly colours
+
+### Preparation
+
+- Download the zipped template for this tutorial from Moodle and unzip it
+
+- Keep the `data` folder in the same folder as your Quarto file, so that it can find the data when you render
+
+- Open the Quarto file in RStudio, then set your working directory using *Session > Set Working Directory > To Source File Location*
+
+- Ensure you have installed the `tidyverse` package
+
+```{r}
+#| echo: false
+show_exercises <- TRUE
+show_solutions <- FALSE
 ```
 
-```{r, echo = FALSE, message=FALSE, warning=FALSE}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
 library(tidyverse)
-library(here)
 ```
 
-## Learning Objectives 
+## Tasks
 
-* Practice reading in data and specifying the data type.
+### Exercise 1: Human powered
 
-* Practice data wrangling using dplyr
+The file `swiss_exports.csv` contains monthly export data for Switzerland. Each row is a month. There is a `Date` column, a `Year` column, and one column for each destination country, named using a two letter country code.
 
-* Learn about conventions naming variables in R
+Your goal is to compare total exports to each country in 1988 and 2018.
 
-## Prepartion 
+#### Question 1.1: Read in the data
 
-* Download the datasets from Moodle `swiss_exports.csv` and `apple_options.csv`
-
-* Remember to set up and use an R project.
-
-* Create a directory for your data within the R project
-
-* You may also find this [data wrangling cheatsheet](https://rstudio.github.io/cheatsheets/html/data-transformation.html) useful
-
-## Exercise 1: Swiss exports data
-
-The file `swiss_exports.csv` contains the export data for Switzerland. Each row represents a different date. The first column is the `Date` variable, the second column is the `Year` only and each remaining column measures exports to a different country. The country names are represented using 2 letter code.
-
-1.  Read the data into R.
+Run this code to read in the data. Notice that `col_types` specifies the type of each column.
 
 ```{r}
-swiss_wide <- read_csv(here('data/swiss_exports.csv'))
+swiss_wide <- read_csv(
+  "data/swiss_exports.csv",
+  col_types = cols(
+    Date = col_date(format = "%Y-%m-%d"),
+    Year = col_integer(),
+    .default = col_double()
+  )
+)
 ```
 
-2.  Get the data into long form using the `pivot_longer` function. (Hint: sometimes it's easy to say what you want don't want to pivot.)
+#### Question 1.2: Make the data long
 
-3.  Using `group_by` and `summarise` create a new data set of yearly aggregate exports to each country. Does having a long form data set help with this?
+Look at your data in the console using `glimpse()` or `View()`, and check the column names.
 
-4.  Now produce a scatter plot on a log-log scale of 1988 exports against 2018 exports.
-This is a little tricky: 
+```r
+glimpse(swiss_wide)
+View(swiss_wide)
+```
 
-* You may need to reformat your data again - think about your desired aesthetic mappings
-* Look into what to do if you have a variable name that's a number
-* Also see `?scale_x_log`
-
-5.  Produce the same plot but remove all countries for which exports are zero in either 1988 or 2018.
-
-## Exercise 2: Options data
-
-The following example uses Options data from Yahoo Finance. The owner of an put option has the right (but not the obligation) to sell stocks at a predetermined price (the `Strike Price`) on some fixed date (the `Expiry date`). A call option is the same but gives the owner the right to buy stocks.
-
-The objective of this exercise is to produce the well-known *volatility smile* result from finance. This result states that for a given `Expiry date`, a plot of `Implied Volatility` against `Strike Price` is U-shaped. Implied volatility is the volatility of a stock that is computed from stock option data assuming a specific pricing model.
-
-The standard naming in R is snake case (variable_name), where words are separated with underscores. The names in this data set are not saved in snake_case - they have spaces between the words! To use them in R code, you need to put the name of the variable in ticks `` `variable name` ``. You can find this symbol at the top left-hand corner of your keyboard. Working with names having spaces like this is quite difficult and prone to errors. You could try modifying the column names to make them into snake case at the end of the tutorial.
-
-1.  Read the data from this csv file into R.
-
-2.  The `Implied Volatility` has been imported as a character variable. To plot this it must be converted to a numeric variable. Create this using the `mutate` function.
-
-**Hint:** The following code removes the percentage sign, converts to numeric and divides by 100.
+Notice there is no `country` or `exports` column, so we need to make them. Use `pivot_longer()` to create a column of country codes called `country` and a column of values called `exports`. *Hint: it is easier to say which columns you do **not** want to pivot.*
 
 ```{r}
-str_replace('25%', '%', "") |> as.numeric() / 100
-str_replace('1.32%', '%', "") |> as.numeric() / 100
+#| echo: !expr show_exercises
+#| eval: false
+swiss_long <- swiss_wide |> 
+  pivot_longer(
+    cols = -c(???, ???), 
+    names_to = "???", 
+    values_to = "???"
+  )
 ```
 
-Create the new variable.
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
+swiss_long <- swiss_wide |> 
+  pivot_longer(
+    cols = -c(Date, Year), 
+    names_to = "country", 
+    values_to = "exports"
+  )
+```
 
-3.  The volatility smile is best observed when options with a single expiry date are used. To use as much data as possible, find the expiry date that has the most 'put' options. To do this, you might use the `n()` function, which counts the number of observations in each group.
+#### Question 1.3: Yearly totals
 
-4.  Options that are very far *out of the money* (very low strike price for a put option) should be excluded from the analysis. Building on previous answers, construct a data frame that only keeps put options from the expiry date in your answer to question 3, and that have a `Strike Price` above 250.
+Use `group_by()` and `summarise()` to find the total exports to each country in each year. *Why is this easier with long data?*
 
-::: callout-note
-Note that the `filter` function could use the `&` operator as well.
+```{r}
+#| echo: !expr show_exercises
+#| eval: false
+swiss_yearly <- swiss_long |> 
+  group_by(???, ???) |> 
+  summarise(total_exports = ???(???), .groups = "drop")
+```
+
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
+swiss_yearly <- swiss_long |> 
+  group_by(country, Year) |> 
+  summarise(total_exports = sum(exports), .groups = "drop")
+```
+
+```{asis, echo = show_solutions}
+**Solution:** The country is a single column, so we can group by it. In wide data we would need to summarise 245 separate columns.
+```
+
+#### Question 1.4: Reshape for the plot
+
+We want to plot 1988 exports on the x-axis and 2018 exports on the y-axis. Keep only those two years, then use `pivot_wider()` so that each year has its own column.
+
+```{r}
+#| echo: !expr show_exercises
+#| eval: false
+swiss_compare <- swiss_yearly |> 
+  filter(Year %in% c(???, ???)) |> 
+  pivot_wider(names_from = ???, values_from = ???)
+```
+
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
+swiss_compare <- swiss_yearly |> 
+  filter(Year %in% c(1988, 2018)) |> 
+  pivot_wider(names_from = Year, values_from = total_exports)
+```
+
+#### Question 1.5: Remove zeros
+
+We can't show zero on a log scale. Keep only the countries with exports greater than zero in both years. *Hint: a variable name that is a number needs backticks, for example* `` `1988` ``.
+
+```{r}
+#| echo: !expr show_exercises
+#| eval: false
+swiss_nonzero <- swiss_compare |> 
+  filter(??? > 0, ??? > 0)
+```
+
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
+swiss_nonzero <- swiss_compare |> 
+  filter(`1988` > 0, `2018` > 0)
+```
+
+#### Question 1.6: Plot the result
+
+Run the code below to plot the data **without** a log transform.
+
+```{r}
+#| eval: !expr show_solutions
+ggplot(data = swiss_nonzero) + 
+  geom_point(aes(x = `1988`, y = `2018`), alpha = 0.6) + 
+  theme_bw() + 
+  labs(title = "Swiss exports by destination country",
+       x = "Total exports in 1988",
+       y = "Total exports in 2018")
+```
+
+Now run it again **with** a log transform on both axes.
+
+```{r}
+#| eval: !expr show_solutions
+ggplot(data = swiss_nonzero) + 
+  geom_point(aes(x = `1988`, y = `2018`), alpha = 0.6) + 
+  scale_x_log10() + 
+  scale_y_log10() + 
+  theme_bw() + 
+  labs(title = "Swiss exports by destination country",
+       x = "Total exports in 1988 (log scale)",
+       y = "Total exports in 2018 (log scale)")
+```
+
+Compare the two plots. Why is the log transform important here? What can you see in the second plot that was hidden in the first?
+
+```{asis, echo = show_solutions}
+**Solution:** Exports are very skewed. Without the transform, a few large destinations stretch the axes and most countries are bunched near zero. The log scale spreads them out, so we can compare small and large destinations. Equal distances now represent equal ratios.
+```
+
+Why did we need a separate column for each year to make these plots?
+
+```{asis, echo = show_solutions}
+**Solution:** Each axis maps to one variable, so exports in 1988 and exports in 2018 must be separate columns.
+```
+
+### Exercise 2: AI powered
+
+In Exercise 1 you compared two years. Now you will look at the top five export destinations, based on total exports in 2018, and how exports to each of them changed from 1988 to 2018.
+
+Your goal is to reproduce the plot below from `swiss_exports.csv`.
+
+```{r}
+#| echo: false
+#| message: false
+#| fig-alt: "Line plot of yearly Swiss exports from 1988 to 2018 to Germany, the United States, France, Italy and China, each in a different colour."
+local({
+  swiss_exports <- read_csv("data/swiss_exports.csv")
+
+  swiss_long <- swiss_exports |> 
+    pivot_longer(cols = -c(Date, Year), 
+                 names_to = "country", values_to = "exports")
+
+  top_five <- swiss_long |> 
+    filter(Year == 2018) |> 
+    group_by(country) |> 
+    summarise(total = sum(exports)) |> 
+    slice_max(total, n = 5) |> 
+    pull(country)
+
+  trend_data <- swiss_long |> 
+    filter(country %in% top_five) |> 
+    group_by(country, Year) |> 
+    summarise(exports_billions = sum(exports) / 1e9,
+              .groups = "drop") |> 
+    mutate(country = factor(country, 
+                            levels = c("DE", "US",
+                                       "FR", "IT", "CN"),
+                            labels = c("Germany",
+                                       "United States", "France",
+                                       "Italy", "China")))
+
+  ggplot(data = trend_data) + 
+    geom_line(aes(x = Year, y = exports_billions,
+                  colour = country),
+              linewidth = 1) + 
+    theme_bw() + 
+    labs(title = "Swiss exports to the top five destinations",
+         subtitle =
+           "Yearly totals, 1988 to 2018. Top five based on 2018.",
+         x = "Year",
+         y = "Total exports (billions)",
+         colour = "Country")
+})
+```
+
+#### Question 2.1: Read the plot
+
+Before writing any code or prompts, describe the plot using the grammar of graphics. We will look at the data layer in Question 2.2.
+
+```{asis, echo = show_exercises}
+| Component | My description |
+|---|---|
+| Aesthetic mappings | ??? |
+| Geometry | ??? |
+| Scales | ??? |
+| Labels | ??? |
+| Theme | ??? |
+```
+
+```{asis, echo = show_solutions}
+| Component | My description |
+|---|---|
+| Aesthetic mappings | x: year; y: total exports in billions; colour: country |
+| Geometry | Line |
+| Scales | Continuous y; discrete colour |
+| Labels | Title, subtitle, x and y axis labels, legend title |
+| Theme | Black and white (`theme_bw()`) |
+```
+
+#### Question 2.2: Get the data layer right
+
+The data layer comes first in the grammar of graphics: your data needs to be in the right shape before you can create the plot. Look at the data below. How is it different from the data the plot needs?
+
+```{r}
+#| message: false
+swiss_exports <- read_csv("data/swiss_exports.csv")
+glimpse(swiss_exports[, 1:8])
+```
+
+::: {.callout-tip collapse="true" title="Hint: data you have vs data you need"}
+| What to look for | Data I have | Data the plot needs |
+|---|---|---|
+| What is one row? | ??? | ??? |
+| Where are the countries? | ??? | ??? |
+| Which countries? | ??? | ??? |
+| What time period is each export value? | ??? | ??? |
 :::
 
-5.  Using the data constructed in question 4, find the median value of `Implied Volatility` for each `Strike Price`.
+```{asis, echo = show_solutions}
+**Solution:** The data has one row per month and a column for every country. The plot needs yearly totals for the top five destinations, with the country in a single column.
+```
 
-6.  Plot `Implied Volatility` against `Strike Price` using a line plot.
+#### Question 2.3: Prompt AI to wrangle
 
-## Exercise 3: First Normal Form
+Attach `swiss_exports.csv` to your AI tool. Complete the scaffold below to describe the data you need. Use your answer to Question 2.2.
 
-Discuss whether the following databases satisfy first normal form.
+````{asis, echo = show_exercises}
+```plaintext
+I am a beginner learning data wrangling in R.
+I have attached swiss_exports.csv, which is saved in a folder
+called data.
+Can you write some code in R to help me wrangle my data so that I
+have ... [ADD WHAT YOU NEED HERE] ...
+Please use the tidyverse and explain each line of code.
+Save the new data into a variable called trend_data, I'm going to
+use that for plotting shortly.
+```
+````
+
+````{asis, echo = show_solutions}
+**Example prompt:**
+
+```plaintext
+I am a beginner learning data wrangling in R.
+I have attached swiss_exports.csv, which is saved in a folder
+called data.
+Can you write some code in R to help me wrangle my data so that I
+have yearly total exports in billions for the top five
+destinations in 2018, using full country names.
+Please use the tidyverse and explain each line of code.
+Save the new data into a variable called trend_data, I'm going to
+use that for plotting shortly.
+```
+````
+
+Run the code and check that `trend_data` is the data you described. Don't assume it is correct.
+
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
+swiss_exports <- read_csv("data/swiss_exports.csv")
+
+exports_long <- swiss_exports |> 
+  pivot_longer(cols = -c(Date, Year), 
+               names_to = "country", values_to = "exports")
+
+top_five <- exports_long |> 
+  filter(Year == 2018) |> 
+  group_by(country) |> 
+  summarise(total = sum(exports)) |> 
+  slice_max(total, n = 5) |> 
+  pull(country)
+
+trend_data <- exports_long |> 
+  filter(country %in% top_five) |> 
+  group_by(country, Year) |> 
+  summarise(exports_billions = sum(exports) / 1e9,
+            .groups = "drop") |> 
+  mutate(country = factor(country, 
+                          levels = c("DE", "US",
+                                     "FR", "IT", "CN"),
+                          labels = c("Germany",
+                                     "United States", "France",
+                                     "Italy", "China")))
+
+head(trend_data)
+```
+
+#### Question 2.4: Prompt AI to plot
+
+Complete the scaffold below to create the plot. Use your grammar of graphics description from Question 2.1.
+
+````{asis, echo = show_exercises}
+```plaintext
+I am a beginner learning to plot in R with ggplot2.
+I have a data frame called trend_data that I want to plot.
+Can you write some code in R to help me make a plot that has ...
+[ADD YOUR GRAMMAR OF GRAPHICS DESCRIPTION HERE] ...
+Please explain each line of code.
+```
+````
+
+````{asis, echo = show_solutions}
+**Example prompt:**
+
+```plaintext
+I am a beginner learning to plot in R with ggplot2.
+I have a data frame called trend_data that I want to plot.
+Can you write some code in R to help me make a plot that has a
+line for each country, with Year on the x-axis, exports_billions
+on the y-axis and colour showing country. Use theme_bw(). Add the
+title Swiss exports to the top five destinations, the subtitle
+Yearly totals, 1988 to 2018. Top five based on 2018, the axis
+labels Year and Total exports (billions), and the legend title
+Country.
+Please explain each line of code.
+```
+````
+
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
+ggplot(data = trend_data) + 
+  geom_line(aes(x = Year, y = exports_billions,
+                colour = country),
+            linewidth = 1) + 
+  theme_bw() + 
+  labs(title = "Swiss exports to the top five destinations",
+       subtitle =
+         "Yearly totals, 1988 to 2018. Top five based on 2018.",
+       x = "Year",
+       y = "Total exports (billions)",
+       colour = "Country")
+```
+
+#### Question 2.5: Compare and reflect
+
+Compare your plot with the target.
+
+- What is different? Fix it by editing the code or improving your prompt.
+- What did you have to correct?
+- What did the AI assume that you didn't tell it?
+- Can you explain what each line of code does?
+
+```{asis, echo = show_solutions}
+**Solution:** Answers will vary. For example: the AI chose the top five using all years instead of 2018, plotted monthly values, or kept the country codes.
+```
+
+#### Question 2.6: Colour blind friendly colours
+
+Prompt AI to make your plot colour blind friendly.
+
+````{asis, echo = show_exercises}
+```plaintext
+Can you change my plot so that ... [ADD WHAT YOU NEED HERE] ...
+```
+````
+
+````{asis, echo = show_solutions}
+**Example prompt:**
+
+```plaintext
+Can you change my plot so that it uses a colour blind friendly
+scale?
+```
+````
+
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
+ggplot(data = trend_data) + 
+  geom_line(aes(x = Year, y = exports_billions,
+                colour = country),
+            linewidth = 1) + 
+  theme_bw() + 
+  labs(title = "Swiss exports to the top five destinations",
+       subtitle =
+         "Yearly totals, 1988 to 2018. Top five based on 2018.",
+       x = "Year",
+       y = "Total exports (billions)",
+       colour = "Country") + 
+  scale_colour_viridis_d(end = 0.9)
+```
+
+## Wrap Up
+
+You should now be able to look at a plot, work out the shape of the data it needs, and wrangle your data into that shape.
+
+We expect you to understand the fundamentals, so that you can work with AI-generated output, check it, edit it and explain it.
+
+**Important:** If you had any difficulties, come along to a practice session to get some 1-on-1 help.
+
+## In Your Own Time
+
+### Tidy data and first normal form
+
+Often you need to tidy your data before you can start wrangling or plotting. A table is in *first normal form* when each cell holds a single value, and there are no repeating groups of columns. Tidy data goes further: each variable is a column, each observation is a row, and each value is a cell.
+
+Which of these databases satisfies first normal form? Why?
 
 **Database A:**
 
-```{r, echo=FALSE}
-eg <- tibble(Name = c('Jane Smith', 'Kamal Usman', 'Li Xiao'),
-             `Social Media Username` = c('Facebook: jsChampion',
-                                         'Twitter: kusman, LinkedIn: ku87',
-                                         'WeChat: lx99'))  
-eg
+```{r}
+#| echo: false
+database_a <- tibble(
+  name = c("Jane Smith", "Kamal Usman", "Li Xiao"),
+  social_media = c("Facebook: jsChampion",
+                   "Twitter: kusman, LinkedIn: ku87",
+                   "WeChat: lx99")
+)
+database_a
 ```
 
 **Database B:**
 
-```{r, echo=FALSE}
-eg <- tibble(Name = c('Jane Smith', 'Kamal Usman', 'Kamal Usman', 'Li Xiao'),
-             `Social Media Username`=c('Facebook: jsChampion',
-                                       'Twitter: kusman', 'LinkedIn: ku87',
-                                       'WeChat: lx99'))  
-eg
+```{r}
+#| echo: false
+database_b <- tibble(
+  name = c("Jane Smith", "Kamal Usman",
+           "Kamal Usman", "Li Xiao"),
+  social_media = c("Facebook: jsChampion", "Twitter: kusman", 
+                   "LinkedIn: ku87", "WeChat: lx99")
+)
+database_b
 ```
 
-## Extra: Clean variable names in options data
+```{asis, echo = show_solutions}
+**Solution:** Database A does not, because one cell holds two accounts. Database B has one account per cell, so it does, provided we treat platform and username as a single value. To analyse platforms, we should split them.
+```
 
-Install the `janitor` package and load it into R. Learn how to use the `clean_names` function to create (clean) new column names.
+### More wrangling practice
+
+Using `swiss_long`, practise `mutate()`, `filter()`, `select()` and `arrange()`: create a month column, then find the top five export destinations in December 2018.
+
+```{r}
+#| echo: !expr show_solutions
+#| eval: !expr show_solutions
+swiss_long |> 
+  mutate(month = month(Date)) |> 
+  filter(Year == 2018, month == 12) |> 
+  select(country, month, exports) |> 
+  arrange(desc(exports)) |> 
+  slice_head(n = 5)
+```
+
+## AI Use Statement
+
+This tutorial was originally written by another author. I have developed it over several years and am responsible for its current content. My contributions, including the revised learning design, structure and teaching decisions, are my own intellectual property.
+
+I used Claude (Anthropic) as a tool to help revise it. Under my direction, it drafted wording, code, solutions and the student template.
+
+##### © Copyright 2026 Monash University
