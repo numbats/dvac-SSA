@@ -594,11 +594,11 @@ Start with `mpg` and practice using the `|>` operator:
 
 -   Create the new variables for `cty_metric` and `hwy_metric` yourself
 
--   Add another new variable called `efficient` - cars are efficient if the `hwy_metric < 6`
+-   Add another new variable called `inefficient` - cars are inefficient if the `hwy_metric < 6`
 
 -   Then create a data set of `manufacturer` and `model` that contains only the `efficient` cars
 
--   How many `efficient` cars are there? (Hint: look up `?distinct()` and `?nrow()`)
+-   How many `inefficient` cars are there? (Hint: look up `?distinct()` and `?nrow()`)
 :::
 
 # Grouping {background-color="#006DAE"}
@@ -678,7 +678,7 @@ total_sales
 
 -   In the `mpg` data set find the average fuel efficiency in the city for each year.
 
--   In the `mpg` data set, consider Toyota, Nissan and Honda. Find the value of `hwy` for each of these manufacturer's most fuel efficient car on the highway.
+-   In the `mpg` data set, consider Toyota, Nissan and Honda. Find the value of `hwy` for each of these manufacturer's most fuel inefficient cars on the highway.
 :::
 
 # Reshaping {background-color="#006DAE"}

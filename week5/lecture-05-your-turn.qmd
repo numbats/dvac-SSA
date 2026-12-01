@@ -1,0 +1,136 @@
+---
+title: "Lecture 5: Your Turn"
+author: "Your name"
+format: 
+  html:
+    toc: true
+    embed-resources: true
+execute:
+  echo: true
+---
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+```
+
+## Filtering
+
+Use the `diamonds` data. Write R code for the following:
+
+- `price` greater than 2000 and `carat` less than 3
+
+```{r}
+
+```
+
+- `price` greater than 2000 and `cut` either Very Good, Premium or Ideal
+
+```{r}
+
+```
+
+- `carat` less than 2 or `price` greater than 500
+
+```{r}
+
+```
+
+- `carat` less than 2 and `cut` not equal to Premium
+
+```{r}
+
+```
+
+## Creating New Variables
+
+Start with `mpg` and practise using the `|>` operator.
+
+- Create the new variables `cty_metric` and `hwy_metric`
+
+```{r}
+
+```
+
+- Add another new variable called `inefficient`. Cars are inefficient if `hwy_metric < 6`
+
+```{r}
+
+```
+
+- Create a data set of `manufacturer` and `model` that contains only the `inefficient` cars
+
+```{r}
+
+```
+
+- How many `inefficient` cars are there? *Hint: look up `?distinct` and `?nrow`*
+
+```{r}
+
+```
+
+## Grouping
+
+- In the `diamonds` data, find the average price for each cut of diamond
+
+```{r}
+
+```
+
+- In the `diamonds` data, find the average price for each cut, given that price is above 2000
+
+```{r}
+
+```
+
+- In the `mpg` data, find the average fuel efficiency in the city for each year
+
+```{r}
+
+```
+
+- In the `mpg` data, consider Toyota, Nissan and Honda. Find the value of `hwy` for each manufacturer's most fuel efficient car on the highway
+
+```{r}
+
+```
+
+## Reshaping
+
+Use the `mpg` data, which has columns `cty` and `hwy`.
+
+- Make a long format with a column called `road_type` (`cty` or `hwy`) and the values in a new column called `mpg`
+
+```{r}
+
+```
+
+- (Extra) Create a metric version of the variables and a new column for `units`
+
+```{r}
+
+```
+
+## Joins
+
+Download `energydata.csv` and `weather.csv` from Moodle and save them in a folder called `data`. Then change `eval: false` to `eval: true`.
+
+```{r}
+#| eval: false
+energy <- read_csv("data/energydata.csv")
+weather <- read_csv("data/weather.csv")
+```
+
+- Try out each of the different joins and see what they do
+
+```{r}
+
+```
+
+- Compare the size of the resulting data sets using `dim()`
+
+```{r}
+
+```
