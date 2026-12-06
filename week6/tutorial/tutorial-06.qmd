@@ -4,15 +4,17 @@ author: Kate Saunders
 format: 
   html:
     toc: true
-    css: tutorial.css
+    css: ../../assets/tutorial.css
     embed-resources: true
   pdf:
     toc: true
+fig-align: center
+execute:
+  warning: false
 editor: visual
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(warning = FALSE, fig.align = 'center')
 show_solutions = FALSE
 ```
 
@@ -24,25 +26,48 @@ show_solutions = FALSE
 
 -   This will involve using `facet_wrap` and `facet_grid`
 
--   Also practice grouping your data by categorical variables for visualisation
+-   Practice using the `group` aesthetic mapping to compare categories within a single plot
+
+-   Learn how to combine multiple plots into one figure using the `patchwork` package
+
+-   Learn how R stores categorical variables as factors, and how to rename and reorder their levels
 
 ### Preparation
 
--   We expect you to be using an R project for all tutorials
+-   Set your working directory to a folder you will use for this tutorial. In RStudio, go to Session > Set Working Directory > Choose Directory, or use `setwd()`.
 
--   Download the dataset from Moodle, `boston_celtics.csv,` and place it in a folder called `data` within your R Project.
+-   You will use the same Boston Celtics data as Tutorial 4, pulled down using the `hoopR` package. There is no file to download from Moodle. You will also use the `ggbeeswarm` package in Tasks 2 and 3, and the `patchwork` package in Task 3. The code below installs `hoopR`, `ggbeeswarm` and `patchwork` if you don't have them.
 
-### Tasks
+### Data
 
 Building on tutorial 4, you will be creating visualisations in `ggplot2` to analyse sporting statistics from the Boston Celtics NBA basketball team.
 
-```{r echo = TRUE}
+Pull down the NBA team data with `hoopR`, filter to the Boston Celtics, and keep only regular season games (`season_type == 2`).
+
+```{r}
+#| echo: true
+if(!require(hoopR)){ install.packages("hoopR") }
+library(hoopR)
+if(!require(ggbeeswarm)){ install.packages("ggbeeswarm") }
+library(ggbeeswarm)
+if(!require(patchwork)){ install.packages("patchwork") }
+library(patchwork)
 library(tidyverse)
-library(here)
-boston_celtics <- read_csv(here("data", "boston_celtics.csv"))
 ```
 
-### Task 1
+```{r}
+#| echo: true
+progressr::with_progress({
+  nba_team_box <- hoopR::load_nba_team_box(2021:hoopR::most_recent_nba_season())
+})
+
+boston_celtics <- nba_team_box |>
+  filter(team_abbreviation == "BOS", season_type == 2)
+```
+
+### Task 1: Small multiples and `facet_wrap`
+
+Let's explore how each season's performance varies compared to the average team score across all seasons. Each panel shows the distribution of team scores for one season, with a dotted line marking the overall average.
 
 Using `facet_wrap` recreate the following plot:
 
@@ -60,75 +85,146 @@ ggplot(data = boston_celtics) +
 
 **Hint:** Look up `geom_vline()` to add the average team score. You may like to challenge yourself to also add the average team score for each season as well.
 
-### Task 2
+### Task 2: `group` mapping
 
-Using `facet_grid` recreate the following plot:
+Let's explore a different way to visualise the same data as Task 1: how each season's team scores compare with the average team score across all seasons. Each swarm shows every game in one season, and the dotted line marks the overall average.
 
-```{r}
-#| echo: false
-#| eval: true
+Use the `group` aesthetic mapping and `geom_beeswarm()` to create the following plot:
 
-boston_celtics = boston_celtics |>
-  mutate(team_winner = as.factor(team_winner)) |>
-  mutate(
-    team_winner = 
-      recode(team_winner,
-             "TRUE" = "Won", "FALSE" = "Lost"),
-    team_home_away = 
-      recode(team_home_away,"home" = "Home", "away" = "Away"))
+```{r echo = show_solutions}
+ggplot(boston_celtics) + 
+  geom_beeswarm(aes(x = season, y = team_score, group = season),
+                colour = "forestgreen", alpha = 0.4, size = 1) +
+  geom_hline(aes(yintercept = mean(team_score)), linetype = "dotted") +
+  theme_bw() + 
+  labs(x = "Season", y = "Team Score")
 ```
+
+Compare this plot with the histograms in Task 1. Which do you prefer, and why?
+
+**Hint:** Look up `geom_beeswarm()` and `geom_hline()`. Check whether you need the `group` aesthetic to keep the seasons separate.
+
+### Task 3: Combining plots with `patchwork`
+
+Let's explore how the distribution of team scores in each season compares with the distribution across all seasons combined. The left plot shows every game together, and the right plot shows one swarm per season.
+
+Use the `patchwork` package to place your plot from Task 2 next to a beeswarm of team scores for all seasons combined, to create the following plot:
+
+```{r echo = show_solutions}
+n_seasons <- n_distinct(boston_celtics$season)
+
+p_all <- ggplot(boston_celtics) + 
+  geom_beeswarm(aes(x = "", y = team_score),
+                colour = "forestgreen", alpha = 0.4, size = 1) +
+  geom_hline(aes(yintercept = mean(team_score)), linetype = "dotted") +
+  theme_bw() + 
+  labs(x = "All seasons", y = "Team Score")
+
+p_season <- ggplot(boston_celtics) + 
+  geom_beeswarm(aes(x = season, y = team_score, group = season),
+                colour = "forestgreen", alpha = 0.4, size = 1) +
+  geom_hline(aes(yintercept = mean(team_score)), linetype = "dotted") +
+  theme_bw() + 
+  labs(x = "Season", y = NULL)
+
+# Widths are set so that each season gets the same space as the all-seasons swarm
+p_all + p_season + plot_layout(widths = c(1.2, 1.1 * (n_seasons - 1)))
+```
+
+**Hint:** Save each plot as an object, then look up `patchwork` to place them side by side with `+`. Use `plot_layout()` to set the widths so that each season gets about the same width as the all-seasons plot.
+
+### Task 4: Small multiples and `facet_grid`
+
+Let's explore how the Celtics' team scores vary depending on whether they played at home or away, and whether they won or lost. Each panel shows the distribution of scores for one of these combinations.
+
+Using `facet_grid` and `geom_violin()`, recreate the following plot:
 
 ```{r}
 #| echo: false
 #| eval: true
 ggplot(data = boston_celtics) + 
-  geom_boxplot(aes(x = team_score),
-                 fill = "forestgreen", alpha = 0.4, binwidth = 1) +
+  geom_violin(aes(x = "", y = team_score),
+              fill = "forestgreen", alpha = 0.4) +
   facet_grid(team_home_away ~ team_winner) + 
+  xlab(NULL) +
   theme_bw()
 ```
 
-**Hint:** What's tricky here is changing the order (levels) of the categorical variables. The default for how categorical variables are displayed on panels of plots is always alphabetical.
+**Hint:** Look up `geom_violin()`. Because there is only one group on the x-axis within each panel, you can map `x = ""`.
+
+### Task 5: Tidy up the labels
+
+Let's make the Task 4 plot easier to read, so we can explore how scores vary between home and away games, and between wins and losses.
+
+The facet labels in the plot above are a bit unintuitive. The columns are labelled `FALSE` and `TRUE`, and the rows `away` and `home`. We would rather see **Won** and **Lost**, and **Home** and **Away**, and we would like Won and Home to come first.
+
+To change this we need to understand how R stores categorical variables. Let's look at the two columns we have been using.
 
 ```{r}
-#| echo: TRUE
-#| eval: FALSE
-boston_celtics = boston_celtics |>
+#| echo: true
+class(boston_celtics$team_winner)
+class(boston_celtics$team_home_away)
+```
+
+`team_winner` is stored as `logical` (`TRUE` / `FALSE`) and `team_home_away` is stored as `character` (text). Neither of these has a defined order, so ggplot2 falls back to sorting the values alphabetically (and `FALSE` before `TRUE`). To control the labels and the order, we convert the column to a `factor`. A factor stores a set of **levels**: the categories, in the order they will be displayed.
+
+We do this in three steps:
+
+1.  `factor()` turns the column into a factor. The levels start out in alphabetical order.
+
+2.  `fct_recode()` renames the levels. Each pair is written as `"new name" = "old name"`, so the mapping is right there in one place.
+
+3.  `fct_relevel()` puts the levels in the order we want.
+
+Here is how to do this for `team_winner`:
+
+```{r}
+#| echo: true
+boston_celtics <- boston_celtics |>
   mutate(
-    team_winner = 
-      factor(team_winner, levels = c("Won", "Lost")),
-    team_home_away = 
-      factor(team_home_away, levels = c("Home", "Away"))
+    team_winner = team_winner |>
+      factor() |>
+      fct_recode("Won" = "TRUE", "Lost" = "FALSE") |>
+      fct_relevel("Won", "Lost")
   )
+
+class(boston_celtics$team_winner)
+levels(boston_celtics$team_winner)
 ```
 
-We need to:
+Try running the pipe one step at a time and checking `levels()` after each step to see what each function does.
 
--   Tell R it's a categorical variable we make it a `factor` type
+**Your turn:** do the same for `team_home_away`. The current values are `"home"` and `"away"`. Rename them to Home and Away, with Home first.
 
--   Change the order of the levels for plotting using `recode`.
-
-[Here](https://rstudio.github.io/cheatsheets/html/factors.html) is a cheat sheet on `factors` you can download to help you.
-
-### Task 3
-
-Use the `group` aesthetic mapping and `facet_wrap` to create the following plot:
+Then recreate your plot from Task 4. It should now look like this:
 
 ```{r}
-ggplot(boston_celtics) + 
-  geom_density(aes(x = team_score, group = team_home_away, col = team_home_away), linewidth = 1.1) + 
-  scale_colour_manual(values = c("Home" = "forestgreen", "Away" = "lightgreen")) +
-  facet_wrap(vars(team_winner)) +
-  theme_bw() + 
-  xlab("Team Score") + 
-  ylab("Density") + 
-  theme(legend.position = "bottom",
-        legend.title = element_blank())
+#| echo: false
+# Uses a copy of the data so it does not interfere with your own boston_celtics
+bc_example <- boston_celtics |>
+  mutate(
+    team_home_away = team_home_away |>
+      factor() |>
+      fct_recode("Home" = "home", "Away" = "away") |>
+      fct_relevel("Home", "Away")
+  )
 
+ggplot(data = bc_example) + 
+  geom_violin(aes(x = "", y = team_score),
+              fill = "forestgreen", alpha = 0.4) +
+  facet_grid(team_home_away ~ team_winner) + 
+  xlab(NULL) +
+  theme_bw()
 ```
 
-**Hint:** You can adapt the colour scale from Tutorial 4 and the `linewidth` is increased from default.
+**Hint:** Use the `team_winner` example above as a template, and check your work with `levels()`. [Here](https://rstudio.github.io/cheatsheets/html/factors.html) is a cheat sheet on `factors` you can download to help you.
 
-*Note I made a small mistake and the legend names were around the wrong way, so I have updated the figure.*
+::: {.callout-note collapse="true" title="AI Use Statement" icon="false"}
+This tutorial was updated with help from Claude (Anthropic). The AI did much of the drafting, but only under my direct instruction. Every change was requested and directed by me.
 
-##### © Copyright 2025 Monash University
+-   **My work:** the ideas and learning scaffolding, including the original tutorial (structure, learning objectives, plotting exercises and solutions) and the direction for all major changes. This includes choosing which specific skills each change task targets. 
+
+-   **AI work:** drafting the changes I asked for. This includes updating the examples, creating a clearer `group` example, a more detailed explanation of how factors work for students, and the `patchwork` example. The AI also helped check the tutorial for errors.
+:::
+
+##### © Copyright 2026 Monash University
