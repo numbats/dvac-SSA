@@ -26,8 +26,6 @@ show_solutions = TRUE
 
 - This will involve using `facet_wrap` and `facet_grid`
 
-- Practice using the `group` aesthetic mapping to compare categories within a single plot
-
 - Learn how to combine multiple plots into one figure using the `patchwork` package
 
 - Learn how R stores categorical variables as factors, and how to rename and reorder their levels
