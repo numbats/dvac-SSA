@@ -4,7 +4,7 @@ author: Kate Saunders
 format: 
   html:
     toc: true
-    css: tutorial.css
+    css: ../../assets/tutorial.css
     embed-resources: true
   pdf:
     toc: true
@@ -20,23 +20,23 @@ show_solutions = FALSE
 
 ### Learning Objectives
 
--   Collectively as a class perform an exploratory analysis to get insights about a data set.
+- Collectively as a class perform an exploratory analysis to get insights about a data set.
 
--   Practice iterating on your visualisation
+- Practice iterating on your visualisation
 
--   Practice writing about your plot
+- Practice writing about your plot
 
 ### Preparation
 
--   Install the R Package `gapminder`
+- Install the R Package `gapminder`
 
-    ```{r}
-    #| eval: false
-    #| echo: true
-    if(!require(gapminder)){
-      install.packages("gapminder")
-    }
-    ```
+  ```{r}
+  #| eval: false
+  #| echo: true
+  if(!require(gapminder)){
+    install.packages("gapminder")
+  }
+  ```
 
 ### Motivation
 
@@ -46,43 +46,54 @@ The most important insights from your data might also require you to use more so
 
 In this tutorial we'll use other strategies to visualise and understand your data.
 
-### Exercise 1
+### Task 1: Get to know your data
 
 In small groups, take a look at what variables are in the `gapminder` data set.
 
 ```{r}
 #| eval: false
+#| echo: true
 ?gapminder
 ```
 
 Scroll to the bottom of the help menu and run the examples. This will produce some basic plots that help you get started.
 
-Also take a look at the [gampinder github page](https://jennybc.github.io/gapminder/articles/gapminder.html) for some other inspiration of what plots you can create with this data set. Note there is an specific colour scale you can use to visualise the different countries.
+Also take a look at the [gampinder github page](https://jennybc.github.io/gapminder/articles/gapminder.html) for some other inspiration of what plots you can create with this data set. Note there is a specific colour scale you can use to visualise the different countries.
 
-### Exercise 2
+### Task 2: Human-powered
 
-Now, it's your turn. Decide at your tables what you think is important to visualise in this data set.
+Now, it's your turn. Decide at your tables what you think is important to visualise in this data set. What are you curious about?
 
 Remember you have options to:
 
--   `select` - reduce the number of variables
+- `select` - reduce the number of variables
 
--   `filter` - reduce the size of the data to look at a smaller, more targetted data set
+- `filter` - reduce the size of the data to look at a smaller, more targetted data set
 
--   `group_by` and `summarise` - create aggregates so you can get an broad overview
+- `group_by` and `summarise` - create aggregates so you can get an broad overview
 
--   `facet_wrap` and `facet_grid` so you can use small multiples
+- `facet_wrap` and `facet_grid` so you can use small multiples
 
-As a group decide what part of the data you want to visualise. Share what you plan to look at on the whiteboard or in the zoom chat.
+As a group decide what part of the data you want to visualise.
 
-Remember, this will likely be an iterative process. So what you start off trying to visualise might need to change as you go.
+**Share** what you plan to look at on the whiteboard or in the zoom chat.
 
-### Exercise 3
+### Task 3: Bring your plan to life 
 
-Take some time to write up the insights you gain from your visualisation. This is to practice what we've learnt today about writing about your plots.
+Create your visualisation!
+
+This will likely be an iterative process. What you start off trying to visualise might need to change as you go.
+
+Maybe your aesthetic mappings didn't make sense, or you chose the wrong geometry for the data. Maybe when you look at the plot you release you need to scale the axes to improve the data-density. Maybe the comparison you want to elicit isn't clear and you need to revisit your idea.
+
+### Task 4: Share you visualisation
+
+Share the plot your group created on the discussion forum. Alongside the main insight your plot shows.
 
 ### Finishing Up
 
-Share the plots your group created on the discussion forum along with your explanation of what the plots show.
-
 The goal here is that as a class we have performed an exploratory data analysis that gives us a better understanding of what is in this data set.
+
+### In Your Own Time: AI powered
+
+Practice making a plan for how you could explore this dataset with you preferred generative AI tool. You may like to use ideas you discussed in your group to help shape this conversation. Remember, do not take outputs from AI at face value. Challenge, question and probe to get the best outcomes.
