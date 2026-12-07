@@ -22,21 +22,21 @@ show_solutions = FALSE
 
 ### Learning Objectives
 
--   Practice using small multiples to visualise your data
+- Practice using small multiples to visualise your data
 
--   This will involve using `facet_wrap` and `facet_grid`
+- This will involve using `facet_wrap` and `facet_grid`
 
--   Practice using the `group` aesthetic mapping to compare categories within a single plot
+- Practice using the `group` aesthetic mapping to compare categories within a single plot
 
--   Learn how to combine multiple plots into one figure using the `patchwork` package
+- Learn how to combine multiple plots into one figure using the `patchwork` package
 
--   Learn how R stores categorical variables as factors, and how to rename and reorder their levels
+- Learn how R stores categorical variables as factors, and how to rename and reorder their levels
 
 ### Preparation
 
--   Set your working directory to a folder you will use for this tutorial. In RStudio, go to Session > Set Working Directory > Choose Directory, or use `setwd()`.
+- Set your working directory to a folder you will use for this tutorial. In RStudio, go to Session \> Set Working Directory \> Choose Directory, or use `setwd()`.
 
--   You will use the same Boston Celtics data as Tutorial 4, pulled down using the `hoopR` package. There is no file to download from Moodle. You will also use the `ggbeeswarm` package in Tasks 2 and 3, and the `patchwork` package in Task 3. The code below installs `hoopR`, `ggbeeswarm` and `patchwork` if you don't have them.
+- You will use the same Boston Celtics data as Tutorial 4, pulled down using the `hoopR` package. There is no file to download from Moodle. You will also use the `ggbeeswarm` package in Tasks 2 and 3, and the `patchwork` package in Task 3. The code below installs `hoopR`, `ggbeeswarm` and `patchwork` if you don't have them.
 
 ### Data
 
@@ -85,15 +85,15 @@ ggplot(data = boston_celtics) +
 
 **Hint:** Look up `geom_vline()` to add the average team score. You may like to challenge yourself to also add the average team score for each season as well.
 
-### Task 2: `group` mapping
+### Task 2: `Same data different plot`
 
 Let's explore a different way to visualise the same data as Task 1: how each season's team scores compare with the average team score across all seasons. Each swarm shows every game in one season, and the dotted line marks the overall average.
 
-Use the `group` aesthetic mapping and `geom_beeswarm()` to create the following plot:
+Use `geom_beeswarm()` to create the following plot:
 
 ```{r echo = show_solutions}
 ggplot(boston_celtics) + 
-  geom_beeswarm(aes(x = season, y = team_score, group = season),
+  geom_beeswarm(aes(x = season, y = team_score),
                 colour = "forestgreen", alpha = 0.4, size = 1) +
   geom_hline(aes(yintercept = mean(team_score)), linetype = "dotted") +
   theme_bw() + 
@@ -222,9 +222,9 @@ ggplot(data = bc_example) +
 ::: {.callout-note collapse="true" title="AI Use Statement" icon="false"}
 This tutorial was updated with help from Claude (Anthropic). The AI did much of the drafting, but only under my direct instruction. Every change was requested and directed by me.
 
--   **My work:** the ideas and learning scaffolding, including the original tutorial (structure, learning objectives, plotting exercises and solutions) and the direction for all major changes. This includes choosing which specific skills each change task targets. 
+- **My work:** the ideas and learning scaffolding, including the original tutorial (structure, learning objectives, plotting exercises and solutions) and the direction for all major changes. This includes choosing which specific skills each change task targets.
 
--   **AI work:** drafting the changes I asked for. This includes updating the examples, creating a clearer `group` example, a more detailed explanation of how factors work for students, and the `patchwork` example. The AI also helped check the tutorial for errors.
+- **AI work:** drafting the changes I asked for. This includes updating the examples, creating a clearer `group` example, a more detailed explanation of how factors work for students, and the `patchwork` example. The AI also helped check the tutorial for errors.
 :::
 
 ##### © Copyright 2026 Monash University

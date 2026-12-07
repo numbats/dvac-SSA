@@ -85,15 +85,15 @@ ggplot(data = boston_celtics) +
 
 **Hint:** Look up `geom_vline()` to add the average team score. You may like to challenge yourself to also add the average team score for each season as well.
 
-### Task 2: `group` mapping
+### Task 2: `Same data different plot`
 
 Let's explore a different way to visualise the same data as Task 1: how each season's team scores compare with the average team score across all seasons. Each swarm shows every game in one season, and the dotted line marks the overall average.
 
-Use the `group` aesthetic mapping and `geom_beeswarm()` to create the following plot:
+Use `geom_beeswarm()` to create the following plot:
 
 ```{r echo = show_solutions}
 ggplot(boston_celtics) + 
-  geom_beeswarm(aes(x = season, y = team_score, group = season),
+  geom_beeswarm(aes(x = season, y = team_score),
                 colour = "forestgreen", alpha = 0.4, size = 1) +
   geom_hline(aes(yintercept = mean(team_score)), linetype = "dotted") +
   theme_bw() + 
