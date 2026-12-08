@@ -42,8 +42,10 @@ Lecturer: *`r rmarkdown::metadata$author`*
 
 <li><i class="fas fa-calendar-alt"></i> `r rmarkdown::metadata$date`</li>
 
-<li><i class="fa-solid fa-globe"></i>\<a href="`r rmarkdown::metadata[["unit-url"]]`"\>`r rmarkdown::metadata[["unit-url"]]`</a></li>
+<li><i class="fas fa-globe"></i> <a href="`r rmarkdown::metadata[["unit-url"]]`">`r rmarkdown::metadata[["unit-url"]]`</a></li>
 
+<!--<li><i class="fa-solid fa-globe"></i>\<a href="`r rmarkdown::metadata[["unit-url"]]`"\>`r rmarkdown::metadata[["unit-url"]]`</a></li>
+-->
 </ul>
 
 <br>
@@ -565,74 +567,119 @@ penguins |>
 
 <br>
 
-::: callout-warning
+::: callout-caution
 ## Your turn
 
-* Run each line of code one at a time. 
+* Start by listing out why maps to the different layers in the grammar of graphics
 
-* Understand how each line  the code changes the plot.
+* Then run each line of code one at a time. 
 
-* Add a comment about what each line of code does.
+* Understand how each line the code changes the plot.
+
+* Add a comment about what plot layer each line of code is related to.
 
 :::
 
 # Describing a plot {background-color="#006DAE"}
 
-## What now? 
+## What now?
 
 ::: callout-note
 ## Sharing
 
-Once we have a plot we are happy with the next step is often to share it. 
+Once we have a plot we are happy with the next step is often to share it.
 
 This might be:
 
 * With your boss
 * In a weekly meeting
-* For a presentation 
+* For a presentation
 * In a report
 
 :::
 
 ## Describing a plot
 
-
 ::: callout-note
 ## For a report:
 
-::: incremental 
+::: incremental
 
--   It's good communication practice to describe plots accurately in text.
+-   It's good communication practice to describe plots accurately.
 
-- You want to guide the reader to understand the key information visualised 
+- You want to guide the reader to understand the key information visualised
 
-- Helping to draw their eye to the important parts 
+- Helping to draw their eye to the important parts
 
-- Here's one structure. 
+- Here's one structure: a **caption** plus a **description in the text**.
 :::
 
 :::
 
-## Describing a plot
+## Caption vs description in the text
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: callout-note
+## Caption
+
+Lets a reader understand the figure **without hunting through the body text**.
+:::
+:::
+
+::: {.column width="50%"}
+::: callout-note
+## Description in the text
+
+Treats the figure as **supporting evidence**, rather than repeating everything in the caption.
+:::
+:::
+
+::::
+
+## Figure captions: what they do
 
 ::: callout-note
-Start with a **one sentence summary of the main point** the plot is trying to communicate.
 
-> "Figure 1. The Gentoo penguin species has a larger body mass than the Adelie and Chinstrap species."
+- **Lead with a clear takeaway:** state the main finding in a short opening sentence
+- **Decode the visual:** define axes, colours, symbols and abbreviations that aren't obvious
+- **Include key setup:** sample sizes, conditions, and anything about the data that should not be separated from the figure
+- **Follow your style guide:** numbering, placement and punctuation (e.g. APA, IEEE)
 
 :::
 
-## Describing a plot
+## Figure captions: example
 
 ::: callout-note
 
-Then **describe the different features** of the plot. Here is another example that directly connects the colour aesthetic.
-
-> "After disaggregating for sex (x-axis, points horizontally jittered within sex category), we see that the Gentoo penguins (blue points) tend to have a larger body mass (y-axis) than the Adelie (black) and Chinstrap (yellow) penguins."
+> "Figure 1. The Gentoo penguin species has a larger body mass than the Adelie and Chinstrap species. Body mass (y-axis) is shown by sex (x-axis, points horizontally jittered within sex category) for Gentoo (blue), Adelie (black) and Chinstrap (yellow) penguins. Missing values were removed as they did not affect the conclusions."
 
 :::
 
-## Describing a plot
+More on writing captions: [International Science Editing](https://www.internationalscienceediting.com/how-to-write-a-figure-caption/)
+
+## Descriptions in the text: what they do
+
+::: callout-note
+
+- **Point to the figure naturally:** refer to it in numerical order (e.g. "Figure 1 shows...")
+- **Highlight the insight, not the raw data:** call out trends, comparisons and exceptions rather, guide your reader to why the figure is important
+- **Connect to the bigger picture:** show how the figure supports your claim, method or next step
+
+:::
+
+## Descriptions in the text: example (1/3)
+
+::: callout-note
+
+Start by **pointing to the figure and the main insight**.
+
+> "Figure 1 shows that the Gentoo penguins tend to have a larger body mass than the Adelie and Chinstrap penguins."
+
+:::
+
+## Descriptions in the text: example (2/3)
 
 ::: callout-note
 Next **follow with other observations/secondary points**.
@@ -643,13 +690,13 @@ Next **follow with other observations/secondary points**.
 
 :::
 
-## Describing a plot
+## Descriptions in the text: example (3/3)
 
 ::: callout-note
 
 And lastly **any constraints or cautions on interpretation**
 
-> "... but more data would be needed to get a clearer understanding. This data was only obtained on three islands, with not all penguin species present on different islands. Further investigation would be needed to investigate whether the difference in penguin mass is due to physiological species differences and not due to available island resources".
+> "... but more data would be needed to get a clearer understanding. This data was only obtained on three islands, with not all penguin species present on different islands. Further investigation would be needed to establish whether the difference in penguin mass is due to physiological species differences and not due to available island resources."
 :::
 
 ## Remember Last Lecture - Example Data 
@@ -706,10 +753,10 @@ We used the plots to explore the relationships between:
 
 <br>
 
-::: callout-warning
+::: callout-caution
 ## Your turn
 
-Write a description for our final plot
+Write a caption for our final plot
 
 Use this structure: 
 
@@ -717,9 +764,124 @@ Use this structure:
 
 * Then describe the different aesthetic mappings / features  
 
-* Share any other observations or secondary points
+* Share any other important details to go alongside the figure
 
 :::
+
+# alt-text {background-color="#006DAE"}
+
+## What is alt text, and why do we want it?
+
+Alt text (alternative text) is a short written description of an image that is read aloud or displayed in place of the image.
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+:::{.callout-note}
+## Accessibility
+
+- Screen readers read it aloud to people who are blind or have low vision
+- Gives people using assistive technology the same information as everyone else
+- Often required by accessibility standards (e.g. [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/))
+:::
+
+:::
+
+::: {.column width="45%"}
+
+:::{.callout-note}
+## Benefits everyone
+
+- Helps search engines and AI understand your content
+- Makes you clarify the *purpose* of each image
+- Useful for people who can't view images (e.g. in low-bandwidth situations, text-only browsers, or when images are blocked)
+:::
+
+:::
+
+::::
+
+## Adding alt text in Quarto
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+Use the `#| fig-alt:` chunk option 
+
+
+```{{r}}
+#| fig-alt: "Line chart of cumulative burnt
+#|   area in Europe where the 2022 area is
+#|   more than double the 2006-2021 average,
+#|   and well above the range for the same
+#|   period"
+```
+
+For alt text for images, see the [Quarto documentation](https://quarto.org/docs/authoring/figures.html#alt-text).
+
+::: {.small}
+Example is from [data.europa.eu Data Visualisation Guide](https://data.europa.eu/apps/data-visualisation-guide/alt-text)
+:::
+
+:::
+
+::: {.column width="50%"}
+![](images/lecture-07/burnt-area.png){fig-alt="Line chart of cumulative burnt area in Europe where the 2022 area is more than double the 2006-2021 average, and well above the range for the same period"}
+
+::: {.small}
+Source: [theguardian.com](https://www.theguardian.com/environment/ng-interactive/2022/jul/26/how-europe-has-been-hit-by-record-fire-damage-and-temperatures)
+:::
+:::
+
+::::
+
+## Writing good alt text
+
+[Five tips for writing alt text](https://www.visionaustralia.org/business-consulting/digital-access/blog/five-tips-for-writing-alt-text) from Vision Australia.
+
+* Be specific, consider context 
+* Use simple language
+* Use for informative images
+* Not all images need alt-text (decorative)
+* Use inclusive language
+
+::: {.aside}
+More resources:
+[Victorian Government](https://www.vic.gov.au/alternative-text-digital-guide) ·
+[data.europa.eu Data Visualisation Guide](https://data.europa.eu/apps/data-visualisation-guide/alt-text) ·
+[WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/)
+:::
+
+## Your turn 
+
+::: callout-caution
+## Your turn
+
+Write an alt-ext description for to accompany the plot
+
+:::
+
+
+```{r}
+#| warning: FALSE
+#| message: FALSE
+#| echo: FALSE
+#| fig-align: center
+
+energy_weather |> 
+  mutate(
+    Day_type = if_else(Day %in% c("Sat", "Sun"),
+                       "Weekend", "Weekday")
+  ) |>
+  ggplot(aes(x = MaxTemp, y = Demand, group = Day_type, col = Day_type)) +
+  geom_point(alpha = 0.25) + 
+  geom_smooth() +
+  facet_wrap(vars(State), scales = "free")
+```
+
+
 
 # Case study {background-color="#006DAE"}
 
@@ -968,7 +1130,9 @@ Does animation help convey the climate is warming? <br>
 
 -   Polished the final visualisations ready for inclusion in a report or publication.
 
-- Also learnt how to write about our visualisations
+- Also learnt how to write about our visualisations (captions, descriptions and alt-text)
 
 :::
 ::::
+
+# Questions{background-color="#006DAE"}
