@@ -4,11 +4,10 @@ author: Kate Saunders
 format: 
   html:
     toc: true
-    css: tutorial.css
+    css: ../../assets/tutorial.css
     embed-resources: true
   pdf:
     toc: true
-editor: visual
 ---
 
 ```{r setup, include=FALSE}
@@ -22,61 +21,65 @@ show_solutions = FALSE
 
 Today we will look at examples of visualisation and communication. We will practice:
 
--   identifying key messages
+- identifying key messages
 
--   identifying the audience
+- identifying the audience
 
--   assessing if the key messages are communicated well
+- assessing if the key messages are communicated well
 
 ### Preparation
 
-Take some time to read this [article](https://www.washingtonpost.com/immigration/2024/02/11/trump-biden-immigration-border-compared/) by the Washington Post.
-
-Do not pay for this article, you can not access this article for free via the [Monash library](https://www.proquest.com/docview/2924818088/D66F0B6AE5C14557PQ/1?accountid=12528&sourcetype=Blogs,%20Podcasts,%20&%20Websites).
-
-The article plots we will consider are also included directly below.
+Take some time to read this [article](https://www.proquest.com/docview/2924818088/D66F0B6AE5C14557PQ/1?accountid=12528&sourcetype=Blogs,%20Podcasts,%20&%20Websites) by the Washington Post. **Read it for free via Monash Library**, but note it doesn't contain the plots. The plots for discussion are included below. For reference, here is the link to the original 
+[article](https://www.washingtonpost.com/immigration/2024/02/11/trump-biden-immigration-border-compared/).
 
 ### Motivation
 
-This lecture we want to look at visual communication and discuss key messages.
+We want to look at visual communication and discuss key messages.
 
-Recall this plot from Lecture 1, which has been used by President Trump to show how the number of illegal immigrants over time and with different administrations.
+Recall this plot from day 1, which was used by President Trump to show how the number of illegal immigrants over time and with different administrations.
 
 ![](../images/lecture-08/ImmigrationChart.png){fig-align="center" width="600"}
 
-The Washington Post used 12 plots to explore this same issue. Using these plots to provide more context to the rates of illegal immigration.
+The Washington Post used **12 plots** to explore this same issue. The series of plots provided more context and clarity around the extent of illegal immigration.
+
+:::{.callout-note collapse = "true"}
+## Useful context 
 
 To understand these plots here is some situational context:
 
--   Immigration was a key issue in the 2024 presidential race.
+- Immigration was a key issue in the 2024 presidential race.
 
--   Trump lost the 2020 presidential election to Biden in November, 2020.
+- Trump lost the 2020 presidential election to Biden in November, 2020.
 
--   Biden took the presidential office in January 2021.
+- Biden took the presidential office in January 2021.
 
--   Biden repealed Policy 42, a policy which turned back unaccompanied minors, but replaced it with a new policy on asylum eligibility.
+- Biden repealed Policy 42, a policy which turned back unaccompanied minors, but replaced it with a new policy on asylum eligibility.
 
--   Trump won the 2024 presidential election in November, 2024.
+- Trump won the 2024 presidential election in November, 2024.
 
-### Exercise 1
+:::
 
-Discuss in your groups, the immigration plot that was used at Trump Republican rally.
+### Task 1
 
-(i) Who is the **audience** for this plot?
+The immigration plot with extreme chark junk was used by President Trump at a Republican rally.
+
+Discuss in your groups: 
+
+(i) Who is the intended **audience** for this plot?
 
 (ii) What is the **key** message of this plot?
 
 (iii) What are the important secondary messages?
 
-(iv) Are the key messages clear and easy to identify?
+(iv) Are the key messages clear and easy to identify? Think about how long roughly it took you to identify them.
 
-(v) Think about the rheteoric situation - If this plot was shown as evidence at a democratic rally would this communication of the key messages be the received the same?
+(v) Think about the rheteoric situation - If this plot was shown as evidence at a democratic rally would the communication of the key messages be the received the same?
 
 ### Exercise 2
 
-Discuss in your group's the immigration plots shown by the Washington Post.
+Discuss in your group's the below immigration plots shared by the Washington Post.
 
-i.  Who is the **audience** for these plots?
+i.  Who is the intended **audience** for these plots?
 
 ii. What is the **key** message for each of the below plots?
 

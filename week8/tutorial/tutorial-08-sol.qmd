@@ -4,11 +4,10 @@ author: Kate Saunders
 format: 
   html:
     toc: true
-    css: tutorial.css
+    css: ../../assets/tutorial.css
     embed-resources: true
   pdf:
     toc: true
-editor: visual
 ---
 
 ```{r setup, include=FALSE}
@@ -22,97 +21,107 @@ show_solutions = FALSE
 
 Today we will look at examples of visualisation and communication. We will practice:
 
--   identifying key messages
+- identifying key messages
 
--   identifying the audience
+- identifying the audience
 
--   assessing if the key messages are communicated well
+- assessing if the key messages are communicated well
 
 ### Preparation
 
-Take some time to read this [article](https://www.washingtonpost.com/immigration/2024/02/11/trump-biden-immigration-border-compared/) by the Washington Post.
-
-Do not pay for this article, you can not access this article for free via the [Monash library](https://www.proquest.com/docview/2924818088/D66F0B6AE5C14557PQ/1?accountid=12528&sourcetype=Blogs,%20Podcasts,%20&%20Websites).
-
-The article plots we will consider are also included directly below.
+Take some time to read this [article](https://www.proquest.com/docview/2924818088/D66F0B6AE5C14557PQ/1?accountid=12528&sourcetype=Blogs,%20Podcasts,%20&%20Websites) by the Washington Post. **Read it for free via Monash Library**, but note it doesn't contain the plots. The plots for discussion are included below. For reference, here is the link to the original 
+[article](https://www.washingtonpost.com/immigration/2024/02/11/trump-biden-immigration-border-compared/).
 
 ### Motivation
 
-This lecture we want to look at visual communication and discuss key messages.
+We want to look at visual communication and discuss key messages.
 
-Recall this plot from Lecture 1, which has been used by President Trump to show how the number of illegal immigrants over time and with different administrations.
+Recall this plot from day 1, which was used by President Trump to show how the number of illegal immigrants over time and with different administrations.
 
 ![](../images/lecture-08/ImmigrationChart.png){fig-align="center" width="600"}
 
-The Washington Post used 12 plots to explore this same issue. Using these plots to provide more context to the rates of illegal immigration.
+The Washington Post used **12 plots** to explore this same issue. The series of plots provided more context and clarity around the extent of illegal immigration.
+
+:::{.callout-note collapse = "true"}
+## Useful context 
 
 To understand these plots here is some situational context:
 
--   Immigration was a key issue in the 2024 presidential race.
+- Immigration was a key issue in the 2024 presidential race.
 
--   Trump lost the 2020 presidential election to Biden in November, 2020.
+- Trump lost the 2020 presidential election to Biden in November, 2020.
 
--   Biden took the presidential office in January 2021.
+- Biden took the presidential office in January 2021.
 
--   Biden repealed Policy 42, a policy which turned back unaccompanied minors, but replaced it with a new policy on asylum eligibility.
+- Biden repealed Policy 42, a policy which turned back unaccompanied minors, but replaced it with a new policy on asylum eligibility.
 
--   Trump won the 2024 presidential election in November, 2024.
+- Trump won the 2024 presidential election in November, 2024.
 
-### Exercise 1
+:::
 
-Discuss in your groups, the immigration plot that was used at Trump Republican rally.
+### Task 1
 
-(i) Who is the **audience** for this plot?
+The immigration plot with extreme chark junk was used by President Trump at a Republican rally.
+
+Discuss in your groups: 
+
+(i) Who is the intended **audience** for this plot?
 
 ::: {.callout-note collapse="true" title="Solutions" icon="false"}
-The audience is republican voters who support Trump
+The audience is republican voters, and specifically those voters who support Trump and attend rallies.
 :::
 
 (ii) What is the **key** message of this plot?
 
 ::: {.callout-note collapse="true" title="Solutions" icon="false"}
-The key message that the plot is conveying is the number of illegal immigrants increased during the Biden administration.
+The key message the plot is conveying is that the number of illegal immigrants increased greatly during the Biden administration.
 :::
+
 
 (iii) What are the important secondary messages?
 
 ::: {.callout-note collapse="true" title="Solutions" icon="false"}
 There many secondary messages. Some of these include:
 
--   The change in the number of illegal immigrants who are minors, single adults and family groups.
+- The change in the number of illegal immigrants who are minors, single adults and family groups (colour aesthetic)
 
--   How different policies have influenced the rate of immigration.
+- How different policies have influenced the rate of immigration (arrows and additional text)
+
 :::
 
-(iv) Are the key messages clear and easy to identify?
+(iv) Are the key messages clear and easy to identify? Think about how long roughly it took you to identify them.
 
 ::: {.callout-note collapse="true" title="Solutions" icon="false"}
-This plot is cognitively overwhelming. While the key message can be identified, it takes time to read and understand.
+While the key message can be identified, it takes time to read and understand. 
 
-The secondary messages are confused.
+This plot is cognitively overwhelming. The secondary messages are confused and very hard to understand.
 
 There is much that could be done to improve the communication of the key messages.
 :::
 
-(v) Think about the rheteoric situation - If this plot was shown as evidence at a democratic rally would this communication of the key messages be the received the same?
+(v) Think about the rheteoric situation - If this plot was shown as evidence at a democratic rally would the communication of the key messages be the received the same?
 
 ::: {.callout-note collapse="true" title="Solutions" icon="false"}
 The three aspects of rheteoric situation to be considered are:
 
--   ethos: The audience at the rally are Trump supporters, so there is implicit trust and credibility when presented with this visualisation.
+- ethos: The audience at the rally are Trump supporters, so there is implicit trust and credibility when presented with this visualisation.
 
--   logos: The plot provides evidence that illegal immigration has increased under the Biden administrative. In many ways as the plot doesn't adhere to the principles of graphical excellence it is misleading. However, as this is a political rally, the point the visualisation is less about creating something that adheres to the principles of graphical excellence and more about having something to point to.
+- logos: The plot provides evidence that illegal immigration has increased under the Biden administrative. However, the plot doesn't adhere to the good design principles, it is cognitively overwhelming and misleading around a complex process. It takes long time to understand the evidence. 
 
--   pathos: The motivation behind the visualisation is to energise the voter base and encourage policy support.
+- pathos: The motivation behind the visualisation is to energise the voter base and encourage policy support. Creating something that adheres to good design principles seems to not have been the point.
 
-If the audience was democratic supporters the ethos would not be the same democratic voters are unlikely to trust material provided by the Trump team. The audience also would be less accepting of the bad visualisation and so the logos would also change. And as the voter base would be different, the percieved motivation behind the visualisation would be different. This same communication would therefore not be effective at a democratic rally.
+If the audience was democratic supporters:
+* The ethos would not be the same. Democratic voters are unlikely to trust material provided by the Trump team. There is a lack of credibility. 
+* The logos would also change. The audience also would be less accepting of the bad visualisation as sufficient evidence. 
+* With a different voter base, the percieved motivation, pathos, behind the visualisation would be different. This same communication would therefore not be effective at a democratic rally.
 :::
+
 
 ### Exercise 2
 
-Discuss in your group's the immigration plots shown by the Washington Post.
+Discuss in your group's the below immigration plots shared by the Washington Post.
 
-i.  Who is the **audience** for these plots?
+i.  Who is the intended **audience** for these plots?
 
 ::: {.callout-note collapse="true" title="Solutions" icon="false"}
 The audience is readers of the Washington Post, but not just any readers, likely those interested in politics.
@@ -123,32 +132,31 @@ Readers of the Washington Post also include more than just US Citizens.
 ii. What is the **key** message for each of the below plots?
 
 ::: {.callout-note collapse="true" title="Solutions" icon="false"}
-
 The key messages for each of the below plots are clear. Each of these plots tackle only one aspect of immigration.
 
 In the previous plot, there was too much information.
 
 Sometimes, you can not display all the information on one plot and you must choice the important messages to tell.
 
--   Key message 1: There has been an increase in illegal immigration under the Biden administration.
+- Key message 1: There has been an increase in illegal immigration under the Biden administration.
 
-    -   Secondary message: The number of illegal crossing reaching record levels in 2022.
+  - Secondary message: The number of illegal crossing reaching record levels in 2022.
 
--   Key message 2: Illegal immigration has increased for single adults, families and unaccompanied minors.
+- Key message 2: Illegal immigration has increased for single adults, families and unaccompanied minors.
 
-    -   Secondary message: The number of single adults has had the largest increase compared with the other categories.
+  - Secondary message: The number of single adults has had the largest increase compared with the other categories.
 
-    -   Secondary message: The number of single adults arriving has been increasing over the entire period analysed.
+  - Secondary message: The number of single adults arriving has been increasing over the entire period analysed.
 
-    -   Secondary message: For families and unaccompanied minors, the number of illegal immigrants also saw a spike in numbers in 2019.
+  - Secondary message: For families and unaccompanied minors, the number of illegal immigrants also saw a spike in numbers in 2019.
 
-    -   The changes in immigration trends over this period are related to a number of factors, including changes in immigration policy and a change of presidency, but the full picture is complex. For example, COVID also likely impacted the trends in these figures.
+  - The changes in immigration trends over this period are related to a number of factors, including changes in immigration policy and a change of presidency, but the full picture is complex. For example, COVID also likely impacted the trends in these figures.
 
--   Key message 3: Migrants from Mexico, Guatemala and Honduras made up the majority of illegal immigrants during the first Trump administration, but that began to change in 2021. This change is likely unrelated to the change in presidency.
+- Key message 3: Migrants from Mexico, Guatemala and Honduras made up the majority of illegal immigrants during the first Trump administration, but that began to change in 2021. This change is likely unrelated to the change in presidency.
 
--   Key message 4: Biden has deported, expelled or returned more illegal immigrants than the Trump presidency.
+- Key message 4: Biden has deported, expelled or returned more illegal immigrants than the Trump presidency.
 
-    -   The total illegal immigration figures do not necessarily reflect other aspects of how the system works.
+  - The total illegal immigration figures do not necessarily reflect other aspects of how the system works.
 :::
 
 iii. Does voter preference influence how the key messages are communicated and understood for these plots?
@@ -156,7 +164,7 @@ iii. Does voter preference influence how the key messages are communicated and u
 ::: {.callout-note collapse="true" title="Solutions" icon="false"}
 These plots are much clearer and present a much more balanced picture of the data and the full story behind the complex issue of illegal immigration in the USA.
 
-However, it is well understand that news agencies have their own biases. Depending on your voter preference voters perceive different news providers with more or less bias. (This article is a little old but shows the general picture [Business Insider](https://www.businessinsider.com/most-and-least-biased-news-outlets-in-america-2018-6)).
+However, it is well understand that news agencies have their own biases. Depending on your voter preference voters perceive different news providers with more or less credibility. (This article is a little old but shows the general picture [Business Insider](https://www.businessinsider.com/most-and-least-biased-news-outlets-in-america-2018-6)).
 
 The Washington Post is viewed as a news source that is more trusted by democratic voters than republican voters. This means institutional trust will be different and the perceived motives behind the visualisation will be considered differently by each of the different voter bases.
 :::
@@ -185,21 +193,13 @@ This plot shows the number of people deported, returned or expelled each year.
 
 ![](../images/lecture-08/deported.png){width="600"}
 
-### Lesson Summary
+<!-- ### Finishing Up -->
 
-The drivers and reasons behind immigration in the US are complex. The Washington Post created a total of 12 plots in their article to help understand the causes in changes in immigration.
+<!-- The drivers and reasons behind immigration in the US are complex. The Washington Post created a total of 12 plots in their article to help understand the causes in changes in immigration. -->
 
-This example shows that sometimes your data will be too complex for one plot! To understand what is happening in the data, we will often need to use multiple plots, each with their own clear message. Combining a series of plots together with simpler clearer messages better creates the full picture of what is happening in the data.
+<!-- This example shows that sometimes your data will be too complex for one plot! To understand what is happening in the data, we will often need to use multiple plots, each with their own clear message. Combining these plots together helps to create a full picture of what is happening in the data. -->
 
-This example also shows if you obscure or ignore important variables that are important for understanding patterns in the data, that this is another way to create misleading visualisations.
-
-<!-- ::: callout-important -->
-
-<!-- ## One more point -->
-
-<!-- Another important lesson from considering these visual communication is that people's evidence based reasoning can be overridden when dealing with powerful emotions. -->
-
-<!-- ::: -->
+<!-- This example also shows if you obscure or ignore important variables that are important for understanding of patterns in the data, then this is another way to create misleading visualisations. -->
 
 ### Note
 
