@@ -8,7 +8,6 @@ format:
     embed-resources: true
   pdf:
     toc: true
-editor: visual
 ---
 
 ```{r setup, include=FALSE}
@@ -78,9 +77,9 @@ As a group decide what part of the data you want to visualise.
 
 **Share** what you plan to look at on the whiteboard or in the zoom chat.
 
-### Task 3: Bring your plan to life 
+### Task 3: Bring your plan to life
 
-Create your visualisation!
+Create your visualisation! You may like to use AI to help you code and try a few different ideas.
 
 This will likely be an iterative process. What you start off trying to visualise might need to change as you go.
 

@@ -1,0 +1,143 @@
+---
+title: "Tutorial-07"
+author: Kate Saunders
+format: 
+  html:
+    toc: true
+    css: ../../assets/tutorial.css
+    embed-resources: true
+  pdf:
+    toc: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(warning = FALSE, fig.align = 'center')
+show_solutions = FALSE
+```
+
+## Exploratory Visualisation
+
+### Learning Objectives
+
+- Collectively as a class perform an exploratory analysis to get insights about a data set.
+
+- Practice iterating on your visualisation
+
+- Practice writing about your plot
+
+### Preparation
+
+- Install the R Package `gapminder`
+
+  ```{r}
+  #| eval: false
+  #| echo: true
+  if(!require(gapminder)){
+    install.packages("gapminder")
+  }
+  ```
+
+### Motivation
+
+Sometimes your data sets will be too large to quickly visualise using functions like `ggairs` from the `Ggally` package.
+
+The most important insights from your data might also require you to use more sophisticated plots than plot of just 1 or 2 dimensions.
+
+In this tutorial we'll use other strategies to visualise and understand your data.
+
+### Task 1: Get to know your data
+
+In small groups, take a look at what variables are in the `gapminder` data set.
+
+```{r}
+#| eval: false
+#| echo: true
+?gapminder
+```
+
+Scroll to the bottom of the help menu and run the examples. This will produce some basic plots that help you get started.
+
+Also take a look at the [gampinder github page](https://jennybc.github.io/gapminder/articles/gapminder.html) for some other inspiration of what plots you can create with this data set. Note there is a specific colour scale you can use to visualise the different countries.
+
+### Task 2: Human-powered
+
+Now, it's your turn. Decide at your tables what you think is important to visualise in this data set. What are you curious about?
+
+Remember you have options to:
+
+- `select` - reduce the number of variables
+
+- `filter` - reduce the size of the data to look at a smaller, more targetted data set
+
+- `group_by` and `summarise` - create aggregates so you can get an broad overview
+
+- `facet_wrap` and `facet_grid` so you can use small multiples
+
+As a group decide what part of the data you want to visualise.
+
+**Share** what you plan to look at on the whiteboard or in the zoom chat.
+
+::: callout-note 
+## Task 2: Solutions 
+
+Here is the plan of what students wanted to visualise.
+
+![](../images/lecture-07/whiteboard.jpg)
+
+A more polished version suitable for the assignment might be:
+
+1. Explore how the gross domestic profit (`gdpPercap`) and life expectancy (`lifeExp`) varies between continents 
+
+2. Explore if there is a trend in life expectancy over time 
+
+3. Investigate if there are differences in GDP curing the global financial crisis as compared wtih other years
+
+4. Take the top 5 countries: What is the relationship between gdp and life expectancy
+
+5. Do countries with higher GDP have longer life expectancies? 
+
+Ways to improve this would be to make this plan more tangible. e.g. Think about what geometry (point, line, bar, etc) and aesthetic mapping you might like to try (x, y, col) to answer your question. Being specific about the variables in your data and how you might like to use them will help you understand if your idea is feasible.
+
+:::
+
+### Task 3: Bring your plan to life
+
+Create your visualisation! You may like to use AI to help you code and try a few different ideas.
+
+This will likely be an iterative process. What you start off trying to visualise might need to change as you go.
+
+Maybe your aesthetic mappings didn't make sense, or you chose the wrong geometry for the data. Maybe when you look at the plot you release you need to scale the axes to improve the data-density. Maybe the comparison you want to elicit isn't clear and you need to revisit your idea.
+
+::: callout-note 
+## Task 3: Solutions 
+
+A portfolio of 6 plots can be found on the forum.
+
+For ETX2250 that would be 1/3 of your portfolio submission and for ETF5922 that would be ~1/4 or your portfolio. 
+
+These plots help us understand different aspects of this data. Each plot has its own key message(s). 
+
+Importantly note the vision people had when they started was not what they ended up submitting to the forum. The plan changed. 
+
+* Some students realised the questions they asked wasn't well supported by their data
+* Some students learnt that there was a variable they had forgotten about that also needed to be visualised
+* Some students found that what they tried just didn't work and had to attempt something different
+* Some students created multiple plots they needed to pick between when experimenting with what plot worked best 
+
+Some of these plots could still use a bit more work to show off the data better, but there is no need to polish them when we are just exploring the data.
+
+**Important:** Do not go back and change your plan. This is your starting point.
+
+:::
+
+### Task 4: Share you visualisation
+
+Share the plot your group created on the discussion forum. Alongside the main insight your plot shows.
+
+### Finishing Up
+
+The goal here is that as a class we have performed an exploratory data analysis that gives us a better understanding of what is in this data set.
+
+### In Your Own Time: AI powered
+
+Practice making a plan for how you could explore this dataset with you preferred generative AI tool. You may like to use ideas you discussed in your group to help shape this conversation. Remember, do not take outputs from AI at face value. Challenge, question and probe to get the best outcomes.
