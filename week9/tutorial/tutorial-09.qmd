@@ -1,79 +1,87 @@
 ---
-title: "Tutorial-09"
+title: "Tutorial 09: Your first closeread"
 author: Kate Saunders
-format: 
+format:
   html:
     toc: true
-    css: tutorial.css
+    css: ../../assets/tutorial.css
     embed-resources: true
-  pdf:
-    toc: true
-editor: visual
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(warning = FALSE, fig.align = 'center')
-show_solutions = FALSE
+## Learning objectives
+
+- Install and use closeread
+- Make a plot "stick" while your text scrolls
+- Layer a data story using `ggplot`
+
+## Task 1: Install closeread
+
+1. Download the template from Moodle, save it in your unit folder and unzip it.
+2. Open it in RStudio.
+3. Set your working directory: **Session > Set Working Directory > To Source File Location**.
+4. In the **Terminal** (not the Console), run:
+```bash
+quarto add qmd-lab/closeread
 ```
 
-## Quarto Basics and Scrollytelling
+Say yes to the prompts. You should now see an `_extensions` folder next to your file.
 
-### Learning Objectives
+::: {.callout-important}
+## Check your folder!
 
--   Practice communicating your results using Quarto
+The `_extensions` folder **must be in the same directory as your Quarto file**. If it isn't next to the template, closeread won't be found.
+:::
 
-    -   Including practicing combining text, code, images and visualisations in the same document
+## Task 2: Render and label
 
--   Practice communicating your key messages by writing about your plots
+Open the template and **render** it.
 
--   Practice converting your Quarto into a storytelling document
+### The parts of a closeread
 
-### Preparation
+````markdown
+:::{.cr-section}                  <!-- start scrolling -->
 
--   We will use the energy and weather data again, and the plots we created in Workshop 6.
+Some text. @cr-demand             <!-- trigger -->
 
-```{r echo = TRUE, eval = FALSE}
-library(tidyverse)
-library(here)
-energy = read_csv("data/energydata.csv")
-weather = read_csv("data/weather.csv")
-energy_weather = full_join(energy, weather, by = c("Date", "State"))
+:::{#cr-demand}                   <!-- sticky -->
+(your plot code chunk)
+:::                               <!-- end sticky -->
 
-energy_weather |> 
-  mutate(
-    Day_type = if_else(Day %in% c("Sat", "Sun"),
-                       "Weekend", "Weekday")
-  ) |>
-  ggplot(aes(x = MaxTemp, y = Demand, group = Day_type, col = Day_type)) +
-  geom_point(alpha = 0.25) + 
-  geom_smooth() +
-  facet_wrap(vars(State), scales = "free")
-```
+:::                               <!-- end scrolling -->
+````
 
-### Task 1
+- **Section** (`.cr-section`): the *stage*. Where scrolling starts and ends. Type the name exactly.
+- **Sticky** (`#cr-demand`): a *prop*. It stays on screen. You choose the name, starting with `cr-`.
+- **Trigger** (`@cr-demand`): the *cue*. It brings that sticky on stage.
 
-i.  Create a Quarto document that contains the above plot (don't show your code)
+**Look at your template.** Find the section, each sticky and each trigger. Which trigger belongs to which sticky?
 
-ii. Write a sentence above the plot about the key message
+### Label your template
 
-iii. Below the plot write about the features of the plots and the key aesthetic mappings
+Scroll through your story. Then, **in your `.qmd` file**, add a comment to label each of these pieces:
 
-iv. Write about any of the secondary messages or other important details
+- Where the scrolling starts and ends
+- Each sticky
+- Each trigger
 
-v.  Write about any important caveats
+Inside R code, comments start with `#`. Outside R code, use `<!-- like this -->`.
 
-### Task 2
+**Check:** Think about what each new layer adds to the story?
 
-Turn your Quarto into a scroll based story.
+## Task 3: Your turn
 
-i.  Create a copy of your Task 1 Quarto file.
+The story stops scrolling after Victoria. Turn the last part, from **Is it just Victoria?** to the end, into a scrolly story.
 
-ii. Change the format to a `closeread-html`
+1. Add a new `.cr-section`
+2. Make each facet plot a sticky
+3. Add a trigger to each message
+4. Render and check that it scrolls
 
-iii. Make the plot a sticky object by giving it an ID (for example `:::{#cr-myplot}`)
+::: {.callout-note collapse="true"}
+## AI Use Statement
 
-iv. Add the headers `:::{.cr-section}` for where you want the scrolling to start and `:::` for where you want the scrolling to finish
+This tutorial was updated with help from Claude (Anthropic). The AI did much of the drafting, but only under my direct instruction. Every change was requested and directed by me.
 
-v.  Inside your scrolly section, add the trigger for when you want your plot to appear and make the messages scroll by one at a time
-
-vi. Advanced: Add in other plots to improve the telling of this data story
+* **My work:** the ideas and learning scaffolding, including last year's tutorial, the original energy and weather plot, the key messages of the data story and the direction for all major changes. This includes the structure of the tasks, how the story is layered and what students complete themselves.
+* **AI work:** drafting the changes I asked for. This includes the tutorial text, the closeread template and its plotting code, and the explanation of the section, sticky and trigger.
+:::
