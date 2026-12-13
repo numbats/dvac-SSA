@@ -1,6 +1,6 @@
 ---
 pagetitle: "ETX2250/ETF5922"
-subtitle: "Communication in Practice"
+subtitle: "Building a Data Narrative"
 author: Kate Saunders
 email: "etx2250-etf5922.caulfield-x@monash.edu"
 date: "Lecture 9"
@@ -1075,6 +1075,8 @@ Closeread has two components: stickies and triggers.
 - Discovered scrollytelling, and how we can create our own in Quarto
 
 :::
+
+# Questions {background-color="#006DAE"}
 
 ## Answers
 
