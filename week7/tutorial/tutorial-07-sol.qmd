@@ -90,7 +90,7 @@ A more polished version suitable for the assignment might be:
 
 2. Explore if there is a trend in life expectancy over time 
 
-3. Investigate if there are differences in GDP curing the global financial crisis as compared wtih other years
+3. Investigate if countries GDP was different during the global financial crisis as compared with other years
 
 4. Take the top 5 countries: What is the relationship between gdp and life expectancy
 
@@ -117,16 +117,16 @@ For ETX2250 that would be 1/3 of your portfolio submission and for ETF5922 that 
 
 These plots help us understand different aspects of this data. Each plot has its own key message(s). 
 
-Importantly note the vision people had when they started was not what they ended up submitting to the forum. The plan changed. 
+Importantly note the vision people planned on creating and what they ended up submitting to the forum is different. The plan changed. 
 
-* Some students realised the questions they asked wasn't well supported by their data
+* Some students realised that the questions they asked couldn't be answered using the data
 * Some students learnt that there was a variable they had forgotten about that also needed to be visualised
 * Some students found that what they tried just didn't work and had to attempt something different
-* Some students created multiple plots they needed to pick between when experimenting with what plot worked best 
+* Some students created multiple plots and they needed to pick which plot worked best to make the comparison they wanted.
 
 Some of these plots could still use a bit more work to show off the data better, but there is no need to polish them when we are just exploring the data.
 
-**Important:** Do not go back and change your plan. This is your starting point.
+**Important: Do not go back and change your plan if things don't work on your assignment.** This is your starting point. You will use this to contrast on what changed and reflect on your progress.
 
 :::
 
