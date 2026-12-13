@@ -9,6 +9,7 @@ unit-url: "dvac.ss.numbat.space"
 footer: "ETX2250/ETF5922"
 format: 
   revealjs: 
+    lightbox: true
     logo: images/monash-one-line-black-rgb.png
     slide-number: c
     multiplex: false
@@ -32,7 +33,7 @@ editor:
 library(tidyverse)
 ```
 
-## <br>[`r rmarkdown::metadata$pagetitle`]{.monash-blue} {#etc5523-title background-image="images/bg-01.png"}
+## <br>[`r rmarkdown::metadata$pagetitle`]{.monash-blue} {#etx2250-etf5922-title background-image="images/bg-01.png"}
 
 ### `r rmarkdown::metadata$subtitle`
 
@@ -47,18 +48,35 @@ Lecturer: *`r rmarkdown::metadata$author`*
 
 <li><i class="fas fa-envelope"></i>`r rmarkdown::metadata$email`</li>
 
-<li><i class="fas fa-calendar-alt"></i>
-`r rmarkdown::metadata$date`</li>
+<li><i class="fas fa-calendar-alt"></i> `r rmarkdown::metadata$date`</li>
 
-<li><i class="fa-solid fa-globe"></i>\<a
-href="`r rmarkdown::metadata[["unit-url"]]`"\>`r rmarkdown::metadata[["unit-url"]]`</a></li>
+<li><i class="fas fa-globe"></i> <a href="`r rmarkdown::metadata[["unit-url"]]`">`r rmarkdown::metadata[["unit-url"]]`</a></li>
 
+<!--<li><i class="fa-solid fa-globe"></i>\<a href="`r rmarkdown::metadata[["unit-url"]]`"\>`r rmarkdown::metadata[["unit-url"]]`</a></li>
+-->
 </ul>
 
 <br>
 :::
 
-# Modes of Delivery {background-color="#006DAE"}
+## Learning Objectives 
+
+* **Check:** Can critique and create visualisations 
+
+* **Check:** Understand the foundations of good communication 
+
+:::{.callout-note}
+## Today is about how we bring those pieces together! 
+
+* Going to learn how to structure our communication
+
+* Cover what order to share our key messages and how many
+
+* Learn about building a data narrative with layered details
+
+:::
+
+# Narrative Structure {background-color="#006DAE"}
 
 ## Typical Structure for Reports or Articles
 
@@ -79,7 +97,8 @@ href="`r rmarkdown::metadata[["unit-url"]]`"\>`r rmarkdown::metadata[["unit-url"
 ::: callout-caution
 ## Your turn
 
-Match the type and length of presentation?
+Which type best matches the length of presentation?
+
 :::
 
 ```{r}
@@ -118,8 +137,6 @@ expand.grid(Type = c("Informal meeting",
 -   What headline is specific, memorable and concisely describes your
     talk?
 
--   The order you did the work is often not the order you should present
-    the work!
 :::
 ::::
 
@@ -127,24 +144,52 @@ expand.grid(Type = c("Informal meeting",
 
 <center>Plan[, Plan, Plan]{.fragment}</center>
 
-## Take Away Messages
-
-::: callout-tip
 ## Building your story
 
-Think about these key messages as your roadmap
+::: callout-note
+## Think about your key messages as your roadmap 
 
-Build your slides and visuals around them to support your story
+* Build your slides and visuals to support your data story
+
+* The order you did the work *is often not* the order you should present the work!
+
 :::
 
 . . .
 
 ::: callout-important
-## Take aways
+## What are your take aways?
 
-If someone summarises your talk after - What do you want them to
-remember?
+If someone summarises your talk after - What do you want them to remember?
+
 :::
+
+## Different ways to tailor your narrative
+
+:::: {.columns}
+
+::: {.column width="35%"}
+
+:::{.callout-note}
+## Callback: Energy and weather
+
+Here are 3 ways to structure a data narrative to share the main results.
+
+- **Victorians:** start close to home
+- **Wide to narrow:** zoom in on the detail
+- **Hourglass:** big picture, close look, widen out
+
+:::
+
+:::
+
+::: {.column width="65%"}
+![](images/lecture-09/energy_data_narrative_claude.png){fig-alt="Three flow charts ordering the energy demand story: Victorians, wide to narrow, and hourglass. All end with limitations."}
+:::
+
+::::
+
+# Tips for a good talk {background-color="#006DAE"}
 
 ## Messages
 
@@ -152,6 +197,7 @@ remember?
 ## Cognitive Load Theory (John Sweller)
 
 We can only absorb so much information at a time.
+
 :::
 
 . . .
@@ -234,6 +280,15 @@ following lengths:
 -   30 mins
 
 -   60 mins
+
+:::
+
+. . . 
+ 
+:::{.callout-note appearance="minimal"} 
+
+Flip side of this is you really need to pick and choose your key messages! You can't tell your audience everything!
+
 :::
 
 # Designing your Slides {background-color="#006DAE"}
@@ -246,13 +301,14 @@ following lengths:
 ### From Messages to Outcomes
 
 ::: incremental
--   Principles of human perceptions and cognition extend to
-    communication
+-   **Good design principles extend to good communication**, including human perception and human cognition 
 
--   After data analysis, you have to share the results or persuade
-    others to take action because of the results.
+-   After data analysis, you typically have to **communicate the results**
 
--   Visuals and voice are better to communicate data than voice alone.
+- Think about what your **intended communication outcome** is
+
+-   **Visuals and voice are better** to communicate data than voice alone
+
 :::
 ::::
 
@@ -260,10 +316,10 @@ following lengths:
 
 Let's look at some tips
 
-## Text on slides
+## 
 
 ::: callout-important
-## Don't do this!
+## Don't do this! Don't put too much text on slides!
 
 Many presenters fall into the trap of adding far too much text onto a
 single slide, which makes it extremely difficult for audiences to stay
@@ -275,13 +331,14 @@ frankly quite exhausting. People usually stop reading after the first
 few lines, but the presenter keeps going, thinking that every single
 detail must be included for the slide to make sense, when in reality the
 audience is now scrolling mentally through their lunch options instead
-of listening. Additionally, using small font sizes to cram even more
-text onto a slide only makes it worse because nobody can read it from
-the back of the room, and even those in the front row are questioning
-their life choices at this point. Overall, this type of slide is an
+of listening. This type of slide is an
 excellent example of what not to do in any presentation under any
-circumstances whatsoever.
+circumstances.
 :::
+
+. . . 
+
+Data visualisation equivalent is putting in too many plots!!!
 
 ## 
 
@@ -408,19 +465,20 @@ Think about your audience when you design your slides
 
 Your audience will at times stop paying attention.
 
-Discuss what can you do to help make sure you audience doesn't miss your
-key messages in a presentation?
+How can you use preattentive-processing principles to help them (re)focus? 
+
+What strategies can you use to ensure your audience doesn't miss your key messages?
+
 :::
 
-# Quarto {background-color="#006DAE"}
+# Presentations in Quarto {background-color="#006DAE"}
 
-## What is Quarto?
+## Reminder 
 
 ::: callout-note
-## What is Quarto?
+## Quarto 
 
--   A tool for creating documents, slides, reports, dashboards, and
-    websites.
+-   A tool for creating documents, slides, reports, dashboards, and websites.
 
 -   Combines plain text & code (R, Python, Julia).
 
@@ -435,100 +493,472 @@ key messages in a presentation?
 ::: callout-note
 ## Why use Quarto?
 
--   **Reproducible:** text, code, and visuals all live and update
-    together.
+-   **Reproducible:** text, code, and visuals all live and update together.
 
 -   **Flexibility**: HTML, PDF, Word, slides, websites.
 :::
 
-## Parts of Quarto
+## Presentation in Quarto
 
-::: callout-note
-## Parts of Quarto
+:::: {.columns}
 
-**1.  yaml header**  
-
--   Sets the title, format, options  
--   At the top enclosed in `---`  
-
-**2.  Markdown Content**
-
--   Headings, text, lists, images\
--   The narrative part of your document
-
-**3.  Code Chunks**
-
--   Differentiated from text using back ticks e.g. \`\`\` 
--   Work for R / Python / Julia code
--   Generates tables, plots, analysis
+::: {.column width="45%"}
+1. Create a `.qmd` file
+2. Set the format to `revealjs`
+3. Start each slide with `##`
+4. Use `#` for section title slides
+5. Click **Render** to view your slides
 :::
 
-## Example: Live Demo
+::: {.column width="55%"}
 
-Let's look at an example : File \> New File \> Quarto Document
+```` markdown
+---
+title: "My data story"
+format: revealjs
+---
 
-. . . 
+# The question
 
-:::callout-tip 
+## What drives demand?
 
-You can swap between the code version and visual view 
+- Temperature
+- Workdays more than weekends
 
+````
 :::
 
-. . . 
+::::
 
-:::callout-important
-And don't forget to **Render** your document to generate the output file
-:::
+## Your turn 
 
-## Code chunks
+:::{.callout-caution}
+## Your turn 
 
-You can control how code and outputs appear.
+Take a look at the two different slide decks that follow.  
 
-::: callout-note
-## Useful options include:
+Both are created in Quarto with the assistance of AI.
 
--   **echo:** show the code? (`true`/`false`)
--   **message:** show messages?\
--   **warning:** show warnings?
--   **eval:** run the code or not
--   **fig-width / fig-height:** control plot size
--   **fig-align:** "left", "center", or "right"
--   **cache:** reuse results to speed up rendering
+* One deck was created using guide AI use. I supplied the data narrative and asked it to generate slides.
+
+* AI chose the narrative with no input from me for the other deck (although it did cheat a little by using past prompts and context even though I told it not to.) 
+
+Can you guess which is deck is which? 
+
+Note: There are good and bad elements to both decks. Think about what each deck does well versus what you might change?
 
 :::
 
-## Your turn
+# Deck 1 {background-color="#006DAE"}
 
-::: callout-caution
-## Your turn
+## <br>[A data story]{.monash-blue} {background-image="images/bg-01.png"}
 
-Open a new Quarto: 
-* Add some silly text, like 'My First Quarto', and 
-* Copy the following code chunk, or create your own plot
+### How does temperature affect energy demand?
 
-```{r}
-#| echo: true 
-#| eval: false 
-#| message: false
-#| warning: false 
-
+```{r setup}
 library(tidyverse)
 
-ggplot(cars) + 
-  geom_point(aes(x = speed, y = dist))
+energy <- read_csv("data/energydata.csv")
+weather <- read_csv("data/weather.csv")
 
+energy_weather <- full_join(energy, weather, by = c("Date", "State")) |>
+  filter(!is.na(Demand), !is.na(MaxTemp)) |>
+  mutate(Day_type = if_else(Day %in% c("Sat", "Sun"), "Weekend", "Weekday"))
+
+# Keep the middle 90% of temperatures, so smooths don't chase a few extreme days
+middle_90 <- function(data) {
+  data |>
+    filter(between(MaxTemp,
+                   quantile(MaxTemp, 0.05),
+                   quantile(MaxTemp, 0.95)))
+}
+
+vic <- filter(energy_weather, State == "VIC")
+vic_mid <- middle_90(vic)
+
+# Dip = temperature where the Victorian smooth is lowest
+# Comfort zone = temperatures where the smooth is within 3% of that low
+vic_fit <- loess(Demand ~ MaxTemp, data = vic_mid)
+curve <- tibble(MaxTemp = seq(min(vic_mid$MaxTemp), max(vic_mid$MaxTemp), by = 0.05))
+curve$Demand <- predict(vic_fit, curve)
+
+dip <- curve$MaxTemp[which.min(curve$Demand)]
+comfort <- range(curve$MaxTemp[curve$Demand <= 1.03 * min(curve$Demand)])
+
+theme_set(theme_bw(base_size = 18) + theme(panel.grid.minor = element_blank()))
+
+vic_base <- ggplot(vic, aes(x = MaxTemp, y = Demand)) +
+  labs(x = "Daily maximum temperature (°C)", y = "Energy demand")
+
+vic_points <- geom_point(alpha = 0.3)
+vic_smooth <- geom_smooth(data = vic_mid, method = "loess", formula = y ~ x,
+                          colour = "black", linewidth = 1.5)
+
+shade <- function(from, to, fill) {
+  annotate("rect", xmin = from, xmax = to, ymin = -Inf, ymax = Inf,
+           fill = fill, alpha = 0.18)
+}
+dip_line <- geom_vline(xintercept = dip, linetype = "dashed", linewidth = 1)
 ```
 
-Practice changing the code chunk options:
+## Victorians use more on cold *and* hot days
 
--   so that no warnings or messages appear
+:::: {.columns}
 
--   the plot appears but the code doesn't
-
--   the code appears by the plot doesn't
-
+::: {.column width="70%"}
+```{r}
+#| fig-width: 9
+#| fig-height: 5.8
+#| fig-alt: "Scatterplot of Victorian daily energy demand against maximum temperature. The smooth line forms a U shape: demand is high on cold days, lowest on mild days and highest on hot days."
+vic_base + vic_points + vic_smooth
+```
 :::
+
+::: {.column width="30%"}
+<br>
+
+**The curve is U-shaped**
+
+- Cold days: demand is higher
+- Mild days: demand is lowest
+- Hot days: demand climbs again
+:::
+
+::::
+
+## There is a "comfort zone"
+
+:::: {.columns}
+
+::: {.column width="70%"}
+```{r}
+#| fig-width: 9
+#| fig-height: 5.8
+#| fig-alt: "The same Victorian plot with mild temperatures shaded as a comfort zone and a dashed line at the lowest point of the curve."
+vic_base + shade(comfort[1], comfort[2], "#009E73") +
+  vic_points + vic_smooth + dip_line
+```
+:::
+
+::: {.column width="30%"}
+<br>
+
+**`r round(comfort[1])`°C to `r round(comfort[2])`°C**
+
+Mild days, when we need little heating or cooling
+
+**Dashed line:** demand is lowest at about `r round(dip)`°C
+
+::: {.small}
+Shading: smooth within 3% of its lowest value
+:::
+:::
+
+::::
+
+## Outside the comfort zone
+
+:::: {.columns}
+
+::: {.column width="70%"}
+```{r}
+#| fig-width: 9
+#| fig-height: 5.8
+#| fig-alt: "The same Victorian plot with cold temperatures shaded blue, the comfort zone unshaded and hot temperatures shaded orange. Demand rises more steeply in the hot zone."
+vic_base +
+  shade(-Inf, comfort[1], "#0072B2") +
+  shade(comfort[2], Inf, "#D55E00") +
+  vic_points + vic_smooth + dip_line +
+  annotate("label", label.size = 0, x = c(mean(c(min(vic$MaxTemp), comfort[1])), dip,
+                         mean(c(comfort[2], max(vic$MaxTemp)))),
+           y = max(vic$Demand) * 1.04, label = c("Cold", "Comfort", "Hot"),
+           fontface = "bold", size = 7)
+```
+:::
+
+::: {.column width="30%"}
+<br>
+
+[**Cold zone**]{style="color:#0072B2;"}
+
+Heaters on, demand rises
+
+[**Hot zone**]{style="color:#D55E00;"}
+
+Air conditioners on, demand rises more steeply
+:::
+
+::::
+
+## The day of the week matters too
+
+:::: {.columns}
+
+::: {.column width="70%"}
+```{r}
+#| fig-width: 9
+#| fig-height: 5.8
+#| fig-alt: "Victorian demand against temperature, split by day type. Both curves are U-shaped and the weekday curve sits above the weekend curve."
+vic_base +
+  geom_point(aes(colour = Day_type), alpha = 0.3) +
+  geom_smooth(data = group_modify(group_by(vic, Day_type), ~ middle_90(.x)),
+              aes(colour = Day_type), method = "loess", formula = y ~ x,
+              linewidth = 1.5) +
+  scale_colour_manual(values = c(Weekday = "#000000", Weekend = "#CC79A7")) +
+  labs(colour = NULL) +
+  theme(legend.position = "top")
+```
+:::
+
+::: {.column width="30%"}
+<br>
+
+```{r}
+day_means <- vic |> group_by(Day_type) |> summarise(mean = mean(Demand))
+weekend_drop <- 1 - day_means$mean[2] / day_means$mean[1]
+```
+
+**Similar shape, lower level**
+
+Weekend demand is about `r round(100 * weekend_drop)`% lower on average
+:::
+
+::::
+
+## Is it just Victoria? The east coast
+
+:::: {.columns}
+
+::: {.column width="70%"}
+```{r}
+#| fig-width: 9
+#| fig-height: 5.8
+#| fig-alt: "Demand against temperature for New South Wales, Queensland and Victoria. All three curves dip at mild temperatures and rise on hot days. New South Wales has the highest demand and Queensland covers warmer temperatures."
+state_cols <- c(VIC = "#0072B2", NSW = "#009E73", QLD = "#D55E00",
+                SA = "#CC79A7", TAS = "#000000")
+
+compare_states <- function(states) {
+  dat <- filter(energy_weather, State %in% states)
+  mid <- dat |> group_by(State) |> group_modify(~ middle_90(.x))
+  ends <- mid |> group_by(State) |> summarise(MaxTemp = max(MaxTemp))
+  ends$Demand <- map2_dbl(ends$State, ends$MaxTemp, function(s, t) {
+    predict(loess(Demand ~ MaxTemp, data = filter(mid, State == s)),
+            tibble(MaxTemp = t))
+  })
+
+  ggplot(dat, aes(x = MaxTemp, y = Demand, colour = State)) +
+    geom_point(alpha = 0.2) +
+    geom_smooth(data = mid, method = "loess", formula = y ~ x, linewidth = 1.5) +
+    geom_label(data = ends, aes(label = State), hjust = -0.1,
+               size = 6, fontface = "bold") +
+    scale_colour_manual(values = state_cols) +
+    labs(x = "Daily maximum temperature (°C)", y = "Energy demand") +
+    theme(legend.position = "none")
+}
+
+compare_states(c("VIC", "NSW", "QLD"))
+```
+:::
+
+::: {.column width="30%"}
+<br>
+
+**A similar U shape**
+
+- NSW uses the most
+- Queensland's days are warmer
+- All three climb in the heat
+:::
+
+::::
+
+## What about South Australia and Tasmania?
+
+:::: {.columns}
+
+::: {.column width="70%"}
+```{r}
+#| fig-width: 9
+#| fig-height: 5.8
+#| fig-alt: "Demand against temperature for South Australia and Tasmania. South Australia has a U shape with a steep rise on hot days. Tasmania's demand is higher on cold days and fairly flat on warmer days."
+compare_states(c("SA", "TAS"))
+```
+:::
+
+::: {.column width="30%"}
+<br>
+
+**South Australia:** U-shaped, with a steep rise in the heat
+
+**Tasmania:** mainly a cold-weather story
+
+::: {.small}
+Note the y-axis: demand here is far lower than on the east coast
+:::
+:::
+
+::::
+
+## What can't we claim?
+
+::: {.callout-important}
+## Limitations
+
+- Demand isn't adjusted for population or industry
+- Rooftop solar may lower the demand the grid sees
+- We only use the daily *maximum* temperature
+- About one year of data, July 2018 to August 2019
+:::
+
+**So what?** To anticipate demand, look at the temperature, the state *and* the day of the week.
+
+# Deck 2 {background-color="#006DAE"}
+
+```{r setup2}
+library(tidyverse)
+
+energy <- read_csv("data/energydata.csv")
+weather <- read_csv("data/weather.csv")
+
+days <- full_join(energy, weather, by = c("Date", "State")) |>
+  filter(!is.na(Demand), !is.na(MaxTemp)) |>
+  mutate(
+    State = factor(State, levels = c("QLD", "NSW", "SA", "VIC", "TAS")),
+    Day_type = if_else(Day %in% c("Sat", "Sun"), "Weekend", "Weekday")
+  )
+
+# The NSW weather records are identical to Victoria's, so NSW is left out
+# of anything involving temperature
+temps <- filter(days, State != "NSW")
+
+# One smooth per state, drawn over the middle 90% of its temperatures
+curves <- temps |>
+  group_by(State) |>
+  group_modify(\(x, key) {
+    fit <- loess(Demand ~ MaxTemp, data = x)
+    t <- seq(quantile(x$MaxTemp, 0.05), quantile(x$MaxTemp, 0.95), by = 0.1)
+    tibble(MaxTemp = t, Demand = predict(fit, tibble(MaxTemp = t)))
+  }) |>
+  mutate(Extra = 100 * (Demand / min(Demand) - 1)) |>
+  ungroup()
+
+# Lowest point of each curve (Tasmania is nearly flat there, so it is left out of the range)
+dips <- curves |> group_by(State) |> slice_min(Demand, n = 1) |> ungroup()
+dip_range <- round(range(dips$MaxTemp[dips$State != "TAS"]))
+
+cols <- c(QLD = "#D55E00", NSW = "#009E73", SA = "#CC79A7",
+          VIC = "#0072B2", TAS = "#000000")
+
+theme_set(theme_minimal(base_size = 20) +
+            theme(panel.grid.minor = element_blank(), legend.position = "none"))
+```
+
+## Five states, very different amounts of electricity
+
+```{r}
+#| fig-width: 11
+#| fig-height: 4.8
+#| fig-alt: "Bar chart of average daily electricity demand by state. New South Wales is highest, then Queensland and Victoria, with South Australia and Tasmania far lower."
+days |>
+  group_by(State) |>
+  summarise(Demand = mean(Demand)) |>
+  ggplot(aes(x = Demand, y = fct_reorder(State, Demand), fill = State)) +
+  geom_col() +
+  scale_fill_manual(values = cols) +
+  labs(x = "Average demand", y = NULL)
+```
+
+Do they have anything in common?
+
+## Yes: demand is lowest on mild days
+
+```{r}
+#| fig-width: 11
+#| fig-height: 4.8
+#| fig-alt: "Smoothed curves of extra demand above each state's lowest level, against daily maximum temperature. Most curves reach their low near 19 to 22 degrees and rise on hotter or colder days. Tasmania flattens out on warm days."
+ggplot(curves, aes(x = MaxTemp, y = Extra, colour = State)) +
+  annotate("rect", xmin = dip_range[1], xmax = dip_range[2],
+           ymin = -Inf, ymax = Inf, alpha = 0.1) +
+  geom_line(linewidth = 1.6) +
+  scale_colour_manual(values = cols) +
+  labs(x = "Daily maximum temperature (°C)",
+       y = "Demand above state's lowest (%)", colour = NULL) +
+  theme(legend.position = "top")
+```
+
+Queensland, South Australia and Victoria bottom out between **`r dip_range[1]`°C and `r dip_range[2]`°C**
+
+## But each state lives with different weather
+
+```{r}
+#| fig-width: 11
+#| fig-height: 4.8
+#| fig-alt: "Boxplots of daily maximum temperature by state. Queensland is warmest, Tasmania and Victoria are cooler, and South Australia has the widest spread."
+ggplot(temps, aes(x = MaxTemp, y = fct_rev(State), fill = State)) +
+  annotate("rect", xmin = dip_range[1], xmax = dip_range[2],
+           ymin = -Inf, ymax = Inf, alpha = 0.1) +
+  geom_boxplot(alpha = 0.7) +
+  scale_fill_manual(values = cols) +
+  labs(x = "Daily maximum temperature (°C)", y = NULL)
+```
+
+Queensland is hottest and Tasmania coldest. Shading marks the mild range.
+
+::: {style="font-size: 0.6em;"}
+NSW is not shown: its weather records are identical to Victoria's and need checking.
+:::
+
+## So each state has its own curve
+
+```{r}
+#| fig-width: 11
+#| fig-height: 5.2
+#| fig-alt: "One panel per state of demand against maximum temperature. Queensland mostly rises with heat, South Australia and Victoria are U shaped, and Tasmania is higher on cold days."
+ggplot(temps, aes(x = MaxTemp, y = Demand, colour = State)) +
+  geom_point(alpha = 0.2) +
+  geom_line(data = curves, colour = "black", linewidth = 1.2) +
+  scale_colour_manual(values = cols) +
+  facet_wrap(vars(State), nrow = 2, scales = "free_y") +
+  labs(x = "Daily maximum temperature (°C)", y = "Demand")
+```
+
+::: {style="font-size: 0.7em;"}
+Queensland shows mostly the hot side, Tasmania mostly the cold side. Note each panel has its own y-axis.
+:::
+
+## Weekends lower demand everywhere
+
+```{r}
+#| fig-width: 11
+#| fig-height: 4.8
+#| fig-alt: "Bar chart showing how much lower average weekend demand is than weekday demand in each state. All five states are lower on weekends."
+weekend <- days |>
+  group_by(State, Day_type) |>
+  summarise(Demand = mean(Demand), .groups = "drop_last") |>
+  summarise(Lower = 100 * (1 - Demand[Day_type == "Weekend"] /
+                             Demand[Day_type == "Weekday"]))
+
+ggplot(weekend, aes(x = State, y = Lower, fill = State)) +
+  geom_col() +
+  geom_text(aes(label = paste0(round(Lower), "%")), vjust = -0.4, size = 7) +
+  scale_fill_manual(values = cols) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
+  labs(x = NULL, y = "Weekend demand lower by (%)")
+```
+
+## What this doesn't tell us
+
+- **NSW and temperature:** the weather file repeats Victoria's records for NSW
+- **Size:** demand is not adjusted for population, so states can't be ranked on usage per person
+- **Solar:** power from rooftops may hide some of what people actually use
+- **Hydro and other supply:** we don't look at where the electricity comes from
+- **Time:** about one year of data, using only the daily maximum temperature
+
+## The takeaway {.center}
+
+People's comfort is similar. Their weather isn't.
+
+**To anticipate demand, ask:** which state, how hot or cold, and is it a weekend?
 
 # Scrollytelling {background-color="#006DAE"}
 
@@ -563,11 +993,15 @@ Practice changing the code chunk options:
 **Closeread** is a Quarto extension developed by Andrew Bray
 and James Goldie for scrollytelling
 
+* [Easy Example using Penguins ](https://closeread.dev/gallery/demos/build-up-plots/)
+
 * Income inequality in Vienna [link](https://mschnetzer.github.io/scrollytell_gemeindebau/)
 
 * Country Flags by Population [link](https://bydata.github.io/population-flags/)
 
 * Pension by Picture [link](https://calcwithdec.dev/posts/pictures-pensions/)
+
+* [Student competition](https://www.causeweb.org/cause/contests/data-scrollytelling)
 
 :::  
 
@@ -600,63 +1034,30 @@ Closeread has two components: stickies and triggers.
 
 :::
 
-
-## Do It Yourself
-
-:::callout-note 
-## Instructions
-
-* Step 1: Install the closeread extension. (sort of like a installing a package) [See Getting Started](https://closeread.dev/)
-
-* Step 2: Change the yaml header in your Quarto document to the `closeread-html` format
-
-* Step 3: Add sections to your document to say where to start and stop scrolling. Here is an [easy example](https://closeread.dev/guide/) you can copy.
-
-<!-- [Easy Example using Penguins ](https://closeread.dev/gallery/demos/build-up-plots/) -->
-
-:::
-
-. . . 
-
-Live Demo time!
-
-## Your turn 
+## Set up Instructions
 
 :::callout-caution
 
 ## Your turn 
 
-* Follow the instructions to install the closeread extension
-[See Getting Started](https://closeread.dev/)
+* **Install the closeread extension** (sort of like a installing a package)   
+[See Getting Started](https://closeread.dev/). Copy and paste into the terminal window. Run this in the folder where your Quarto will live.
+
+* Open/Create a new Quarto document 
 
 * Copy the code for the basic example [here](https://closeread.dev/guide/) and get it working
 
-* Take time to understand the different parts
+* Notice in the yaml header of the Quarto document the format is `closeread-html`
 
-::: 
+* Look at the different parts, understand what is the 'sticky part' and 'trigger part' 
+
+* Step 3: Add sections to your document to say where to start and stop scrolling. Here is an [easy example](https://closeread.dev/guide/) you can copy.
+
+:::
+
 
 <!-- [Student competition](https://www.causeweb.org/cause/contests/data-scrollytelling) -->
  
- 
-
-
-<!-- ## Revisiting Energy and Weather  -->
-
-<!-- ::: callout-tip  -->
-
-<!-- ## Messages -->
-
-<!-- Suppose the key messages are: -->
-
-<!-- * Demand varies by State -->
-
-<!-- * MaxTemp influences Demand -->
-
-<!-- * Day of the week changes Demand -->
-
-<!-- How should I present these results?  -->
-
-<!-- :::  -->
 
 # Wrap Up {background-color="#006DAE"}
 
@@ -665,11 +1066,11 @@ Live Demo time!
 ::: callout-note
 ### Summary
 
--  Discussed more on tailoring your messages for the medium
+-  Learnt more about structuring your messages for the right medium
 
 -   Revised best practice in slide design
 
-- Learnt how to create reproducible reports in Quarto 
+- Learnt about designing a data narrative and thinking about the order of our key messages
 
 - Discovered scrollytelling, and how we can create our own in Quarto
 
