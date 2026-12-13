@@ -12,7 +12,7 @@ format:
 
 - Install and use closeread
 - Make a plot "stick" while your text scrolls
-- Layer a data story using `ggplot`
+- Practice building a data story
 
 ## Task 1: Install closeread
 
