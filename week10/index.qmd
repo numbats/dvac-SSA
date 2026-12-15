@@ -25,12 +25,17 @@ format:
     embed-resources: true
 ---
 
-```{r echo = FALSE, message=FALSE, warning = FALSE}
-
+```{r}
+#| echo: FALSE
+#| message: FALSE
+#| warning: FALSE
+ 
 if(!require(tidyverse))
   install.packages("tidyverse")
 
-# nolonger on CRAN
+if(!require(remotes))
+  install.packages("remotes")
+
 if(!require(waffle))
   remotes::install_github("hrbrmstr/waffle")
 
@@ -41,6 +46,7 @@ if(!require(ggthemes))
   install.packages("ggthemes")
 
 library(tidyverse)
+library(remotes)
 library(waffle)
 library(naniar)
 library(ggthemes)
@@ -284,6 +290,8 @@ Why do you think that is?
 ## For example
 
 ```{r}
+#| eval: true
+
 stock <- read_csv("data/big-tech-stock-price.csv") |> 
   mutate(date = ymd(date)) |>
   filter(stock_symbol == "AAPL",
@@ -622,10 +630,10 @@ ggplot(people_data) +
 #| echo: TRUE
 #| eval: FALSE
 #| code-line-numbers: "1-5|6-9|10|11-13|14-15|16-18|19-25"
-if(!require(waffle))
-  remotes::install_github("hrbrmstr/waffle")
-
-library(waffle)
+if(!require(remotes)) install.packages("remotes")
+if(!require(waffle))remotes::install_github("hrbrmstr/waffle")
+if(!require(ggthemes))install.packages("ggthemes"))  
+library(remotes); library(waffle); library(ggthemes)
 
 people_data = data.frame(
   Person = c("Maths", "Math Artists", "Math Artists that Play Poker"), 
@@ -912,6 +920,7 @@ This visualisations shows bullet holes
 For small datasets you can visual missing data using the [R package naniar](https://cran.r-project.org/web/packages/naniar/vignettes/getting-started-w-naniar.html).
 
 ```{r echo = TRUE}
+if(!require(naniar)) install.packages("naniar")
 library(naniar)
 ggplot(data = airquality,
        aes(x = Ozone,
@@ -919,6 +928,39 @@ ggplot(data = airquality,
   geom_miss_point()
 ```
 
+## Visualising Missingness
+
+More examples!
+
+```{r}
+#| eval: false
+#| echo: true
+
+# run once: install.packages(c("tidyverse", "naniar", "palmerpenguins"))
+library(tidyverse)
+library(naniar)
+library(palmerpenguins)
+
+# 1. How much is missing in each column?
+miss_var_summary(penguins)
+gg_miss_var(penguins)
+
+# 2. Where are the gaps, row by row?
+vis_miss(penguins)
+
+# 3. Which columns are missing together?
+gg_miss_upset(penguins)
+
+# 4. Does missingness differ by species?
+gg_miss_fct(penguins, fct = species)
+
+# 5. Does missingness differ by sex?
+ggplot(data = penguins,
+       aes(x = sex,
+           y = body_mass_g,
+           col = species)) +
+  geom_miss_point(position = position_jitter(width = 0.25, height = 0.1))
+```
 
 ## Missingness types
 
@@ -1025,6 +1067,8 @@ In a tobacco study:
 
 :::
 :::
+
+# Questions {background-color="#006DAE"}
 
 ## Solutions 
 
