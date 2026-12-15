@@ -4,7 +4,7 @@ author: Dr. Kate Saunders
 format: 
   html:
     toc: true
-    css: tutorial.css
+    css: ../../assets/tutorial.css
     embed-resources: true
   pdf:
     toc: true
@@ -16,9 +16,6 @@ knitr::opts_chunk$set(warning = FALSE, fig.align = 'center')
 show_solutions = FALSE
 
 library(tidyverse)
-library(colorblindr)
-library(here) 
-
 ```
 
 ## Creating Infographics
@@ -34,7 +31,7 @@ library(here)
 ::: callout-note
 ## Motivation
 
-Effective communication sometimes requries extending you visualisation by adding narrative elements to guide your audience. This includes elements such as text, highlighting, arrows and labels.
+Effective communication sometimes requires extending your visualisation by adding narrative elements to guide your audience. This includes elements such as text, highlighting, arrows and labels.
 
 In this tutorial, we'll practice adding narrative elements to our visualisation, so we can better deliver the key messages to the audience.
 :::
@@ -204,7 +201,7 @@ big_tech_data = read_csv("../data/big-tech-stock-price.csv")
 ```{r}
 #| echo: true
 #| eval: false
-big_tech_data = read_csv("week10/data/big-tech-stock-price.csv")
+big_tech_data = read_csv("data/big-tech-stock-price.csv")
 ```
 
 ```{r}
@@ -213,7 +210,7 @@ ggplot(big_tech_data) +
     geom_line(aes(x= date, y = high, colour = stock_symbol))
 ```
 
-(ii) Use `gghighlight` to show stocks with a `high > 600`. Try looking at `?gghighlight` to get started.
+(ii) Use `gghighlight` to show stocks whose maximum `high` is above 600. Try looking at `?gghighlight` to get started.
 
 ```{r}
 #| echo: false
@@ -245,7 +242,7 @@ p +
 
 -   Think how you use colour to highlight your messages.
 
--   Lastly, and most importantly, remember don't always go adding additional elements if they serve your data narrative.
+-   Lastly, and most importantly, remember don't always go adding additional elements unless they serve your data narrative.
 
 <!-- ::: callout-important -->
 

@@ -4,11 +4,10 @@ author: Dr. Kate Saunders
 format: 
   html:
     toc: true
-    css: tutorial.css
+    css: ../../assets/tutorial.css
     embed-resources: true
   pdf:
     toc: true
-editor: visual
 ---
 
 ```{r setup, include=FALSE}
@@ -16,8 +15,6 @@ knitr::opts_chunk$set(warning = FALSE, fig.align = 'center')
 show_solutions = FALSE
 
 library(tidyverse)
-library(colorblindr)
-library(here) 
 
 ```
 
@@ -25,16 +22,16 @@ library(here)
 
 ### Learning Objectives
 
--   Practice iterating and polishing your visualisations
+- Practice iterating and polishing your visualisations
 
--   Practice adding additional additive elements to enhance your data narrative
+- Practice adding additional additive elements to enhance your data narrative
 
 ### Motivation
 
 ::: callout-note
 ## Motivation
 
-Effective communication sometimes requries extending you visualisation by adding narrative elements to guide your audience. This includes elements such as text, highlighting, arrows and labels.
+Effective communication sometimes requires extending your visualisation by adding narrative elements to guide your audience. This includes elements such as text, highlighting, arrows and labels.
 
 In this tutorial, we'll practice adding narrative elements to our visualisation, so we can better deliver the key messages to the audience.
 :::
@@ -130,16 +127,15 @@ ggplot(economics) +
 :::
 
 ::: {.callout-important collapse="true" title="The plot can be further polished still " icon="false"}
+To go from the starter version to my final polished verion it took me 34 small iterations.
 
-To go from the starter version to my final polished verion it took me 34 small iterations. 
+Here are my core changes, which I tried multiple iterations of to get right:
 
-Here are my core changes, which I tried multiple iterations of to get right: 
+- Updated the theme layer
 
-* Updated the theme layer 
+- Moved the legend to improve the data-density of the plot
 
-* Moved the legend to improve the data-density of the plot 
-
-* Changed the vertical line display to make them clearer, while still not being visually distracting 
+- Changed the vertical line display to make them clearer, while still not being visually distracting
 
 Here are some [prompts](https://chatgpt.com/share/693e5967-8574-8011-b36a-bc9920ffb1b3) I used to help me.
 
@@ -170,7 +166,8 @@ ggplot(economics) +
   ggtitle("How does unemployment vary by Presidency?") +
   theme_bw() +
   theme(
-    legend.position = c(0.2, 0.9),
+    legend.position = "inside",
+    legend.position.inside = c(0.2, 0.9),
     legend.direction = "horizontal",
     legend.title = element_blank(),
     legend.background = element_rect(
@@ -184,9 +181,7 @@ ggplot(economics) +
 )
 
 ```
-
 :::
-
 
 ### Question 2
 
@@ -223,7 +218,7 @@ ggplot(big_tech_data) +
     geom_line(aes(x= date, y = high, colour = stock_symbol))
 ```
 
-(ii) Use `gghighlight` to show stocks with a `high > 600`. Try looking at `?gghighlight` to get started.
+(ii) Use `gghighlight` to show stocks whose maximum `high` is above 600. Try looking at `?gghighlight` to get started.
 
 ```{r}
 #| echo: false
@@ -236,7 +231,6 @@ p
 ```
 
 ::: {.callout-note collapse="true" title="Solutions" icon="false"}
-
 ```{r}
 #| echo: true
 #| eval: false
@@ -259,9 +253,7 @@ p +
   facet_wrap(~ stock_symbol) ## Create small multiples
 ```
 
-
 ::: {.callout-note collapse="true" title="Solutions" icon="false"}
-
 ```{r}
 #| echo: true
 #| eval: false
@@ -270,18 +262,17 @@ p +
   theme_bw() + 
   facet_wrap(~ stock_symbol) ## Create small multiples
 ```
-
 :::
 
 ### Finishing Up
 
--   Make sure you understand how to position text or a label on your plot by changing the x and y coordinates.
+- Make sure you understand how to position text or a label on your plot by changing the x and y coordinates.
 
 <!-- -   Makes sure you understand how to add a line segment with an arrow. -->
 
--   Think how you use colour to highlight your messages.
+- Think how you use colour to highlight your messages.
 
--   Lastly, and most importantly, remember don't always go adding additional elements if they serve your data narrative.
+- Lastly, and most importantly, remember don't always go adding additional elements unless they serve your data narrative.
 
 <!-- ::: callout-important -->
 
