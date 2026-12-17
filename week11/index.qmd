@@ -23,6 +23,9 @@ format:
     #   boardmarker-width: 5
     #   buttons: true
     embed-resources: true
+execute:
+  message: false
+  warning: false
 ---
 
 ```{r echo = FALSE, message=FALSE, warning = FALSE}
@@ -272,6 +275,8 @@ Create a **ggplot** object
 :::
 
 ```{r echo=TRUE, eval=FALSE}
+library(tidyverse)
+library(ggthemes)
 library(gapminder)
 
 options(scipen = 999)
@@ -286,7 +291,7 @@ gapminder_plot <- gapminder |>
        y = "Life expectency") +
   theme_bw() +
   theme(legend.title = element_blank()) +
-  colorblindr::scale_color_OkabeIto()
+  scale_color_colorblind()
 
 gapminder_plot
 ```
@@ -306,7 +311,7 @@ gapminder_plot <- gapminder |>
        y = "Life expectency") +
   theme_bw() +
   theme(legend.title = element_blank()) +
-  colorblindr::scale_color_OkabeIto()
+  scale_color_colorblind()
 
 gapminder_plot
 ```
@@ -322,6 +327,8 @@ Put the `ggplot` object inside the `ggplotly` function.
 :::
 
 ```{r echo=TRUE, eval=FALSE}
+library(plotly)
+
 ggplotly(gapminder_plot,
          tooltip = "all")
 ```
@@ -398,7 +405,7 @@ gapminder_plot2 <- gapminder |>
        y = "Life expectency") +
   theme_bw() +
   theme(legend.title = element_blank()) +
-  colorblindr::scale_color_OkabeIto()
+  scale_color_colorblind()
 
 ggplotly(gapminder_plot2,
          tooltip = "country")
@@ -419,7 +426,7 @@ gapminder_plot2 <- gapminder |>
        y = "Life expectency") +
   theme_bw() +
   theme(legend.title = element_blank()) +
-  colorblindr::scale_color_OkabeIto()
+  scale_color_colorblind()
 
 ggplotly(gapminder_plot2,
          tooltip = "country")
@@ -567,6 +574,8 @@ Let's see these in action.
 #| echo: true
 #| eval: false
 
+library(gganimate)
+
 ggplot(gapminder) +
   geom_point(aes(x = gdpPercap, y = lifeExp, size = pop,
                  color = continent)) +
@@ -600,7 +609,7 @@ gapminder |>
 ggplot(data = gapminder,
          aes(x = gdpPercap, y = lifeExp)) +
   geom_point() +
-  geom_smooth() +
+  geom_smooth(method = "lm", formula = y ~ x) +
   scale_x_log10() +
   transition_layers() +
   enter_fade() 
@@ -614,6 +623,7 @@ ggplot(data = gapminder,
 
 library(ggthemes)
 library(waffle)
+library(gganimate)
 
 people_data_1 = data.frame(
   Person = c("Maths", "Math Artists", "Math Artists that Play Poker"),
@@ -653,31 +663,94 @@ ggplot() +
 
 ## Your turn
 
-- Copy the code
+- Run the code from the `transition_time()`, `transition_reveal()` and `transition_layers()` slides and recreate the example animations.
 
-- Complete the code to create an animated  visualisation that reveals the line plot
+- Then complete the code to reveal how average life expectancy changes over time for each continent.
 
 ```{r}
 #| echo: true
 #| eval: false
 
-stock <- read_csv("data/big-tech-stock-price.csv") |>
-  mutate(date = ymd(date)) |>
-  filter(stock_symbol == "AAPL",
-         year(date) > 2016)
+library(tidyverse)
+library(ggthemes)
+library(gapminder)
+library(gganimate)
 
-ggplot(stock) +
-  geom_line(aes(x = date, y = close)) +
-  labs(x = "Date", y = "Closing price",
-       title = "Apple Inc stock price during the pandemic") +
+gapminder |>
+  group_by(continent, year) |>
+  summarise(lifeExp = mean(lifeExp), .groups = "drop") |>
+  ggplot(aes(x = year, y = lifeExp, color = continent)) +
+  geom_line() +
+  scale_color_colorblind() +
+  labs(x = "Year", y = "Average life expectancy") +
   theme_bw() +
-  theme(
-    aspect.ratio = 0.5,
-    plot.title = element_text(size = 16, face = "bold", hjust = 0.5)
-    ) +
   ???
 ```
 :::
+
+## More examples to try {.scrollable}
+
+*Scroll down to see all three examples.*
+
+::: {.callout-caution}
+## Add a year label
+
+The bubbles move, but which year are we looking at? Complete the title so it shows the year. *Hint: look up `{frame_time}`.*
+
+```{r}
+#| echo: true
+#| eval: false
+
+ggplot(gapminder) +
+  geom_point(aes(x = gdpPercap, y = lifeExp, size = pop,
+                 color = continent)) +
+  scale_x_log10() +
+  theme_bw() +
+  labs(title = "???") +
+  transition_time(year)
+```
+:::
+
+::: {.callout-caution}
+## One continent at a time
+
+Show the 2007 data one continent at a time. *Hint: try `transition_states()`.*
+
+```{r}
+#| echo: true
+#| eval: false
+
+gapminder |>
+  filter(year == 2007) |>
+  ggplot(aes(x = gdpPercap, y = lifeExp, color = continent)) +
+  geom_point() +
+  scale_x_log10() +
+  scale_color_colorblind() +
+  theme_bw() +
+  labs(title = "{closest_state}") +
+  ???
+```
+:::
+
+::: {.callout-caution}
+## Leave a trail
+
+Keep earlier years on screen as faint points. *Hint: look up the `shadow_` functions.*
+
+```{r}
+#| echo: true
+#| eval: false
+
+ggplot(gapminder) +
+  geom_point(aes(x = gdpPercap, y = lifeExp, size = pop,
+                 color = continent)) +
+  scale_x_log10() +
+  theme_bw() +
+  transition_time(year) +
+  ???
+```
+:::
+
 
 # Wrap Up {background-color="#006DAE"}
 
@@ -723,6 +796,7 @@ If you'd like to continue your adventures in Wonderland:
 
 :::
 
+<!-- Previous version, kept for reference
 ## A Comment on the Unit 
 
 It's not always obvious what goes on behind the scenes. 
@@ -750,8 +824,70 @@ Now you get multiple attempts and they recap all the core concepts
 :::
  
 :::
+-->
+
+## A Comment on the Unit
+
+It's not always obvious what goes on behind the scenes.
+
+::: callout-tip
+## Where we've come from
+
+In 2024, I redeveloped the entire unit, and I've been refining it since using your feedback. Including;
+
+* Better in-class *Your turn* exercises
+* Quizzes with multiple attempts that recap the core concepts
+* Refreshed workshop examples and data
+* Clearer rubrics linked to the learning objectives
+
+:::
+
+## A Comment on the Unit
+
+::: callout-tip
+## What's new this year
+
+::: incremental
+
+* **Quarto from Week 1:** This change was based on feedback to help get you started in R faster and with less friction.
+
+* **Quarto templates:** These are all new. And provide scaffolding for you to answer the questions.
+
+* **A forward-looking approach to AI:** We want you to use it. It's super helpful for learnng to code and to support your learning about data visualisaitons. 
+
+* **AI questions on tutorials and assignments:** Questions were added encouraging you to use AI on the tutorials and the assignments. This helps you produce visualisations of a profession level quality.
+
+* **Accessibile visualisations:** alt-text was introduced in lectures. This is the first step in building out the ideas of accessbility further in this unit.
+
+* **Updates and fixes:** a bunch of other updates and small fixes to make the material better! 
+
+:::
+
+:::
 
 # Solutions {background-color="#006DAE"}
+
+## Solution: plotly
+
+```{r}
+#| echo: true
+#| eval: false
+
+library(tidyverse)
+library(gapminder)
+library(plotly)
+
+sol1 <- gapminder |>
+  filter(continent == "Europe") |>
+  ggplot(aes(x = year, y = gdpPercap, group = country, color = country)) +
+  geom_line() +
+  scale_color_manual(values = country_colors) +
+  theme_bw() +
+  labs(x = "Year", y = "GDP per capita", title = "Europe GDP per capita over time") +
+  theme(legend.position = "none")
+
+ggplotly(sol1, tooltip = c("x", "y", "country"))
+```
 
 ## Solution: plotly
 
@@ -768,49 +904,75 @@ sol1 <- gapminder |>
 ggplotly(sol1, tooltip = c("x", "y", "country"))
 ```
 
-## Solution
+## Solution: Continents over time
 
 ```{r}
 #| echo: true
 #| eval: false
 
-stock <- read_csv("data/big-tech-stock-price.csv") |>
-  mutate(date = ymd(date)) |>
-  filter(stock_symbol == "AAPL",
-         year(date) > 2016)
+library(tidyverse)
+library(ggthemes)
+library(gapminder)
+library(gganimate)
 
-ggplot(stock) +
-  geom_line(aes(x = date, y = close)) +
-  labs(x = "Date", y = "Closing price",
-       title = "Apple Inc stock price during the pandemic") +
+gapminder |>
+  group_by(continent, year) |>
+  summarise(lifeExp = mean(lifeExp), .groups = "drop") |>
+  ggplot(aes(x = year, y = lifeExp, color = continent)) +
+  geom_line() +
+  scale_color_colorblind() +
+  labs(x = "Year", y = "Average life expectancy") +
   theme_bw() +
-  theme(
-    aspect.ratio = 0.5,
-    plot.title = element_text(size = 16, face = "bold", hjust = 0.5)
-    ) +
-  transition_reveal(date)
+  transition_reveal(year)
 ```
 
-<!-- ## Solution -->
+## Solution: More examples to try {.scrollable}
 
-<!-- ```{r} -->
-<!-- #| echo: false -->
-<!-- #| eval: true -->
+*Scroll down to see all three solutions.*
 
-<!-- stock <- read_csv("data/big-tech-stock-price.csv") |>  -->
-<!--   mutate(date = ymd(date)) |> -->
-<!--   filter(stock_symbol == "AAPL", -->
-<!--          year(date) > 2016)  -->
+**Add a year label**
 
-<!-- ggplot(stock) + -->
-<!--   geom_line(aes(x = date, y = close)) + -->
-<!--   labs(x = "Date", y = "Closing price",  -->
-<!--        title = "Apple Inc stock price during the pandemic") + -->
-<!--   theme_bw() + -->
-<!--   theme( -->
-<!--     aspect.ratio = 0.5, -->
-<!--     plot.title = element_text(size = 16, face = "bold", hjust = 0.5) -->
-<!--     ) + -->
-<!--   transition_reveal(date) -->
-<!-- ``` -->
+```{r}
+#| echo: true
+#| eval: false
 
+ggplot(gapminder) +
+  geom_point(aes(x = gdpPercap, y = lifeExp, size = pop,
+                 color = continent)) +
+  scale_x_log10() +
+  theme_bw() +
+  labs(title = "Year: {frame_time}") +
+  transition_time(year)
+```
+
+**One continent at a time**
+
+```{r}
+#| echo: true
+#| eval: false
+
+gapminder |>
+  filter(year == 2007) |>
+  ggplot(aes(x = gdpPercap, y = lifeExp, color = continent)) +
+  geom_point() +
+  scale_x_log10() +
+  scale_color_colorblind() +
+  theme_bw() +
+  labs(title = "{closest_state}") +
+  transition_states(continent)
+```
+
+**Leave a trail**
+
+```{r}
+#| echo: true
+#| eval: false
+
+ggplot(gapminder) +
+  geom_point(aes(x = gdpPercap, y = lifeExp, size = pop,
+                 color = continent)) +
+  scale_x_log10() +
+  theme_bw() +
+  transition_time(year) +
+  shadow_mark(alpha = 0.3)
+```
