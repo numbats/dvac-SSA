@@ -1,178 +1,319 @@
 ---
 title: "Tutorial-11"
-author: Dr. Kate Saunders and Krisanat Anukarnsakulchularp
-format: 
+author: Dr. Kate Saunders
+format:
   html:
     toc: true
-    css: tutorial.css
+    css: ../../assets/tutorial.css
     embed-resources: true
   pdf:
     toc: true
+execute:
+  warning: false
+fig-align: center
 editor: visual
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(warning = FALSE, fig.align = 'center')
-show_solutions = FALSE
-```
-
 ## Interactive and Animated visualisations
-
-### Learning Objectives
-
--   Practice creating interactive visualisations
-
--   Practice creating animated visualisations
-
-### Preparation
-
--   Load the `gapminder` package. We will be using this data.
-
--   Also download the big-tech-stock-price.csv data from Moodle.
-
--   Be sure to have installed the `plotly` and `gganimate` packages
 
 ### Motivation
 
 Interactive and animated visualisations can improve the audience's understanding of the data visualisation and its key messages.
 
-Both interactivity and animation help show details on demand, reducing the overall cognitive load, and providing options for a more personalised view.
+Interactivity lets the audience ask for details when they need them, such as hovering to see exact values or hiding lines they aren't interested in. This keeps the starting view simple and lets each person explore the questions that matter to them.
+
+Animation shows how the data changes, often over time. Instead of showing everything at once, it reveals the story step by step.
 
 In this tutorial, we'll practice creating interactive and animated visualisations.
 
-### Exercise 1
+### Learning Objectives
 
--   Load the plotly package
+- Practice creating interactive visualisations
 
--   Turn the Apple stock price plot from last lecture into an interactive visualisation.
+- Practice creating animated visualisations
 
--   Change the tooltip, add new information or change the information shown.
+- Practice using AI as a learning partner
 
-::: {.callout-note collapse="true" title="Code to reproduce the plot" icon="false"}
+### Preparation
+
+- Download the tutorial template from Moodle.
+
+- Run the code below. It installs any packages you don't have yet, then loads them.
 
 ```{r}
-#| message: false
 #| echo: true
+#| message: false
+#| warning: false
 
-library(tidyverse)
-
-# you may need to change your data directory
-stock <- read_csv("../data/big-tech-stock-price.csv") |> 
-  mutate(date = ymd(date)) |>
-  filter(stock_symbol == "AAPL",
-         year(date) > 2016) 
-
-apple_stock_plot <- ggplot(stock, aes(x = date, y = close)) +
-  geom_line() +
-  geom_vline(xintercept = as.numeric(as.Date("2020-01-01")), linetype = 2, color = "red", alpha = 0.4) +
-  geom_vline(xintercept = as.numeric(as.Date("2020-03-18")), linetype = 2, color = "blue", alpha = 0.4) +
-  geom_vline(xintercept = as.numeric(as.Date("2020-11-10")), linetype = 2, color = "blue", alpha = 0.4) +
-  # spring
-  annotate("rect", xmin = as.Date("2021-02-01"), xmax = as.Date("2022-12-01"), ymin = 20, ymax = 38, fill = "blue") +
-  annotate("segment", x = as.Date("2020-03-30"), xend = as.Date("2021-03-01"), y = 40, yend = 30, color = "blue") +
-  annotate("text", x = as.Date("2022-01-01"), y = 30, label = "Apple spring 2020 event", color = "white") +
-  # m1
-  annotate("rect", xmin = as.Date("2021-07-01"), xmax = as.Date("2023-01-01"), ymin = 70, ymax = 88, fill = "blue") +
-  annotate("segment", x = as.Date("2020-11-30"), xend = as.Date("2021-08-01"), y = 90, yend = 80, color = "blue") +
-  annotate("text", x = as.Date("2022-04-01"), y = 80, label = "M1 announcement", color = "white") +
-  # covid
-  annotate("rect", xmin = as.Date("2017-03-01"), xmax = as.Date("2018-11-01"), ymin = 140, ymax = 158, fill = "red") +
-  annotate("segment", x = as.Date("2018-01-01"), xend = as.Date("2019-12-01"), y = 140, yend = 100, color = "red") +
-  annotate("text", x = as.Date("2018-01-01"), y = 150, label = "COVID-19 Pandemic", color = "white") +
-  labs(x = "Date", y = "Closing price USD", title = "Apple Inc stock price during the pandemic") +
-  theme_bw() +
-  theme(aspect.ratio = 0.5,
-        plot.title = element_text(size = 16, face = "bold", hjust = 0.5)
-        )
+if (!require(tidyverse)) { install.packages("tidyverse"); library(tidyverse) }
+if (!require(gapminder)) { install.packages("gapminder"); library(gapminder) }
+if (!require(plotly))    { install.packages("plotly");    library(plotly) }
+if (!require(gganimate)) { install.packages("gganimate"); library(gganimate) }
 ```
 
+::: {.callout-important collapse="true" title="Having problems with gganimate?"}
+**Symptom:** instead of an animated GIF, you see a long list of `.png` files, or a warning such as `file_renderer failed to copy frames to the destination directory`.
+
+**Cause:** `gganimate` needs a *renderer* package to stitch the frames together into a GIF. Installing `gganimate` does **not** install one for you. The recommended renderer is `gifski`.
+
+**Fix:** install and load `gifski` and `png`, then run your animation again:
+
+``` r
+if (!require(gifski)) { install.packages("gifski"); library(gifski) }
+if (!require(png))    { install.packages("png");    library(png) }
+```
+
+If R asks *"Do you want to install from sources the package which needs compilation?"*, type **`no`**.
+
+**Still not working?**
+
+- **Windows / macOS:** update R to the current release, then try `install.packages("gifski", type = "binary")`.
+- **Linux:** `gifski` is written in Rust, so you need Rust installed first (e.g. `sudo apt install cargo` on Ubuntu), then run `install.packages("gifski")` again.
+- **Can't install `gifski` at all?** Use the `magick` package instead. It's slower, but works:
+
+``` r
+install.packages("magick")
+animate(p, renderer = magick_renderer())
+```
+
+**Rendering a Quarto document:** animations only play in HTML output, not PDF or Word. To keep a copy of your animation, save it with `anim_save("my_animation.gif", p)`.
+:::
+
+### Exercise 1: Human powered
+
+#### Part A: Make it interactive
+
+The plot below shows life expectancy over time for every country in Asia. The black line is the median for Asia.
+
+With 33 countries, the plot is hard to read. Making it interactive lets the reader choose which countries to compare against the median.
+
+::: {.callout-note collapse="true" title="Code to reproduce the plot" icon="false"}
+```{r}
+#| echo: true
+
+asia <- gapminder |>
+  filter(continent == "Asia")
+
+asia_median <- asia |>
+  group_by(year) |>
+  summarise(lifeExp = median(lifeExp))
+
+p_asia <- ggplot(asia, aes(x = year, y = lifeExp)) +
+  geom_line(aes(colour = country), alpha = 0.5) +
+  geom_line(data = asia_median, colour = "black", linewidth = 1.5) +
+  scale_colour_manual(values = country_colors) +
+  guides(colour = guide_legend(ncol = 2)) +
+  labs(x = "Year", y = "Life expectancy (years)", colour = "Country",
+       title = "Life expectancy in Asia, 1952 to 2007") +
+  theme_bw()
+```
 :::
 
 ```{r}
 #| echo: false
-apple_stock_plot
+
+p_asia
 ```
 
-### Exercise 2
+- Use `ggplotly()` to turn `p_asia` into an interactive plot.
 
+- Explore the legend:
+
+  - Click a country to hide its line. Click it again to bring it back.
+  - Double-click a country to show *only* that country. Double-click again to show everything.
+
+- Change the tooltip so it shows only the country, year and life expectancy.
+
+::: {.callout-tip collapse="true" title="Hint 1" icon="false"}
+- Look at the help page `?ggplotly`. Which argument controls what the tooltip shows?
+- The tooltip uses *aesthetic* names, not variable names. Which aesthetics are country, year and life expectancy mapped to?
+:::
+
+::: {.callout-tip collapse="true" title="Hint 2" icon="false"}
+- The tooltip needs `"colour"`, `"x"` and `"y"`.
+:::
+
+::: {.callout-tip collapse="true" title="Hint 3" icon="false"}
 ```{r}
-#| echo: false
+#| echo: true
 #| eval: false
 
-library(gapminder)
-library(gganimate)
+# make it interactive
+ggplotly(???)
 
-p <- ggplot(gapminder, aes(gdpPercap, lifeExp, size = pop, colour = country)) +
-  geom_point(alpha = 0.7) +
-  scale_colour_manual(values = country_colors) +
-  scale_size(range = c(2, 12)) +
-  scale_x_log10() +
-  facet_wrap(~continent) +
-  theme(legend.position = 'none') +
-  labs(title = 'Year: {frame_time}', x = 'GDP per capita', y = 'life expectancy') +
-  transition_time(year) +
-  ease_aes('linear')
-
-p
+# change the tooltip
+ggplotly(p_asia, tooltip = c(???, ???, ???))
 ```
+:::
+
+::: {.callout-note collapse="true" title="Check your understanding of the code"}
+Make sure you understand how the plot was built.
+
+**Grammar of graphics.** Remember that a plot is built from layers: data, aesthetic mappings, geometric objects, scales, facets, coordinates and theme. For each line of code above, which layer does it belong to?
+
+Some things to think about:
+
+- Why are there two `geom_line()` layers, and where does each one get its data from?
+- Why is `colour = country` written *inside* `aes()`, but `colour = "black"` written *outside* it?
+- What does `guides()` do? What changes if you delete that line?
+
+**Look it up.** If there's a function or argument you don't know, find out what it does. You can:
+
+- ask an AI assistant to explain it, e.g. *"What does `guides(colour = guide_legend(ncol = 2))` do in this ggplot2 code?"* Paste in the code so it has the context.
+- check the help page, e.g. run `?guides` in the console, or search the [ggplot2 reference](https://ggplot2.tidyverse.org/reference/). This is a good way to check the AI's answer.
+- change or delete the line and re-run the plot to see what happens.
+:::
+
+**Challenge:** make the plot start with only the median showing, so the reader clicks on the countries they want to compare.
+
+#### Part B: Make it move
+
+Now let's animate the gapminder data to show how GDP per capita and life expectancy changed between 1952 and 2007. Each point is a country, sized by its population.
+
+Here's the plot we're going to animate. At the moment it shows every year at once. By the end, each frame of your animation will show a single year.
 
 ```{r}
 #| echo: false
-#| eval: true
 
-library(gapminder)
-
-p <- ggplot(gapminder, aes(gdpPercap, lifeExp, size = pop, colour = country)) +
+ggplot(gapminder, aes(x = gdpPercap, y = lifeExp, size = pop, colour = country)) +
   geom_point(alpha = 0.7) +
   scale_colour_manual(values = country_colors) +
   scale_size(range = c(2, 12)) +
   scale_x_log10() +
   facet_wrap(~continent) +
-  theme(legend.position = 'none') +
-  labs(title = 'Year: {frame_time}', x = 'GDP per capita', y = 'life expectancy')
-
-p
+  theme(legend.position = "none") +
+  labs(x = "GDP per capita", y = "Life expectancy")
 ```
 
-Using the code provided fill in the missing blanks `???` to turn the above plot into an animation that shows how the `gdpPercap` changes through time.
+Start with this code:
 
 ```{r}
 #| echo: true
 #| eval: false
 
-library(gapminder)
-library(ggplot2)
-library(gganimate)
-
-p <- ggplot(gapminder, aes(gdpPercap, lifeExp, size = pop, colour = country)) +
-  ???(alpha = 0.7) +
+p <- ggplot(gapminder, aes(x = gdpPercap, y = lifeExp, size = pop, colour = country)) +
+  geom_point(alpha = 0.7) +
   scale_colour_manual(values = country_colors) +
   scale_size(range = c(2, 12)) +
-  scale_x_???() +
-  ???(~continent) +
-  theme(legend.position = 'none') +
-  labs(title = 'Year: {frame_time}', x = 'GDP per capita', y = 'life expectancy') +
-  ???
+  theme(legend.position = "none") +
+  labs(x = "GDP per capita", y = "Life expectancy")
 
 p
 ```
 
-### Exercise 3
+Work through these steps one at a time, adding one layer and re-running your plot after each step.
 
-Enhance one of your visualisations from Assignment 1 using interactivity or animation.
+**Step 1: Change the scale to better show the data.** Most countries are squashed into the left of the plot, because a few countries have a much higher GDP per capita than the rest. Change the x-axis scale to spread them out.
 
-Remember, be careful using these tools. Think about how interactivity and animation can be used to enhance your key messages! We want to avoid creating overly complex visualisations.
+::: {.callout-tip collapse="true" title="Step 1: Hint 1" icon="false"}
+GDP per capita ranges from a few hundred dollars to over \$100,000. A *log scale* spreads out values that range over several orders of magnitude. Look for a `scale_x_*()` function that uses a log scale.
+:::
+
+::: {.callout-tip collapse="true" title="Step 1: Hint 2" icon="false"}
+```{r}
+#| echo: true
+#| eval: false
+
+# add this layer to your plot
+scale_x_???()
+```
+:::
+
+**Step 2: Use facets to compare the data within continents.** Split the plot into one panel per continent.
+
+::: {.callout-tip collapse="true" title="Step 2: Hint 1" icon="false"}
+Which `facet_*()` function splits a plot into panels by a single variable? Which variable tells you the continent?
+:::
+
+::: {.callout-tip collapse="true" title="Step 2: Hint 2" icon="false"}
+```{r}
+#| echo: true
+#| eval: false
+
+# add this layer to your plot
+???(~???)
+```
+:::
+
+**Step 3: Animate it.** Add a transition so that each frame shows a single year. Animations take a while to render, so check that your static plot looks right before you add this step.
+
+::: {.callout-tip collapse="true" title="Step 3: Hint 1" icon="false"}
+`gganimate` has several `transition_*()` functions. Which one suits a variable that measures time?
+:::
+
+::: {.callout-tip collapse="true" title="Step 3: Hint 2" icon="false"}
+```{r}
+#| echo: true
+#| eval: false
+
+# add this layer to your plot
+???(year)
+```
+:::
+
+**Step 4: Make a label that shows how time is changing.** Without a label, the reader can't tell which year they're looking at. Add a title that shows the year in each frame.
+
+::: {.callout-tip collapse="true" title="Step 4: Hint 1" icon="false"}
+`gganimate` creates special variables that you can use in labels by putting them in curly brackets `{}`. Look at the *Label variables* section of `?transition_time` to find the one that stores the current time.
+:::
+
+::: {.callout-tip collapse="true" title="Step 4: Hint 2" icon="false"}
+```{r}
+#| echo: true
+#| eval: false
+
+# update the labs() already in your plot
+labs(title = "Year: {???}", x = "GDP per capita", y = "Life expectancy")
+```
+:::
+
+**Step 5 (optional): Explore.** Try `ease_aes()` with different options, such as `"cubic-in-out"`, to change how the points move between years.
+
+::: {.callout-tip collapse="true" title="Still stuck? Full code with blanks" icon="false"}
+```{r}
+#| echo: true
+#| eval: false
+
+p <- ggplot(gapminder, aes(x = gdpPercap, y = lifeExp, size = pop, colour = country)) +
+  geom_point(alpha = 0.7) +
+  scale_colour_manual(values = country_colors) +
+  scale_size(range = c(2, 12)) +
+  scale_x_???() +
+  ???(~continent) +
+  theme(legend.position = "none") +
+  labs(title = "Year: ???", x = "GDP per capita", y = "Life expectancy") +
+  ???(year)
+
+p
+```
+:::
+
+### Exercise 2: AI powered
+
+Use an AI assistant to help you make a **bar chart race** with the `gapminder` data: an animated bar chart of the 10 most populous countries, where the bars swap places as the rankings change from 1952 to 2007.
+
+- Tell the AI what you already know, and ask it to explain any code you haven't seen before.
+- Run the code and check that the result makes sense. AI can be confidently wrong.
 
 ### Finishing Up
 
--   Make sure you understand how to turn a ggplot object into an interactive graphic
+- Make sure you understand how to turn a ggplot object into an interactive graphic
 
--   Makes sure you understand the grammar of animation (transition\_\*())
+- Make sure you understand the grammar of animation (`transition_*()`), and the difference between `transition_time()` and `transition_states()`
 
--   Think about when is an appropriate time to create interactive and animated visualisations.
+- When you use AI to learn, tell it what you already know, ask it to explain its choices, and check what it gives you
 
--   Lastly, we don't need complex visualisations, sometimes, the simpler, the better.
+- Think about when is an appropriate time to create interactive and animated visualisations.
 
-##### Material developed by Dr. Kate Saunders and Krisanat Anukarnsakulchularp.
+- Lastly, we don't need complex visualisations, sometimes, the simpler, the better.
 
-##### © Copyright 2024 Monash University
+::: {.callout-note collapse="true" title="AI use statement"}
+This tutorial was updated with help from Claude (Anthropic). The AI did much of the drafting, but only under my direct instruction. Every change was requested and directed by me.
+
+- **My work:** the ideas and learning scaffolding, including the original tutorial (structure, learning objectives, plotting exercises and solutions) and the direction for all major changes. These changes were a troubleshooting guide for `gganimate`, an interactive Asia life expectancy example, "Check your understanding" questions, staggered hints, a step-by-step animation exercise, an AI-powered bar chart race exercise, and matching solutions and a student template. This includes choosing which specific skills each change targets. I checked all the work.
+- **AI work:** the AI helped implement these changes by drafting the text and code I asked for.
+:::
+
+##### The original material was developed jointly by Dr. Kate Saunders and Krisanat Anukarnsakulchularp.
+
+##### © Copyright 2026 Monash University
