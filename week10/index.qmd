@@ -3,7 +3,7 @@ pagetitle: "ETX2250/ETF5922"
 subtitle: "Infographics"
 author: Kate Saunders
 email: "etx2250-etf5922.caulfield-x@monash.edu"
-date: "Lecture 6"
+date: "Lecture 10"
 department: "Department of Econometrics and Business Statistics"
 unit-url: "dvac.ss.numbat.space"
 footer: "ETX2250/ETF5922"
